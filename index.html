@@ -1495,6 +1495,26 @@ section{
   .hero .visual .orbit-icon{animation:none !important}
 }
 
+
+/* SmartHub X atom emblem: exact neon palette, fixed nucleus, electrons alone move */
+.hero .visual .orbit-icon,
+.hero .visual .atom-wrap-orbit,
+.hero .visual .atom-core{display:none !important}
+.hero .visual .atom-art{
+  position:absolute;left:50%;top:50%;width:min(100%,500px);height:auto;
+  transform:translate(-50%,-50%);overflow:visible;z-index:3;
+  filter:drop-shadow(0 0 12px #20c9bf55);
+}
+.hero .visual .atom-art circle{transform-box:fill-box}
+.hero .visual .base-glow{z-index:1}
+@media(max-width:600px){
+  .hero .visual{min-height:330px !important;height:330px !important}
+  .hero .visual .atom-art{width:min(112%,360px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero .visual .atom-art animateMotion{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -1511,25 +1531,36 @@ section{
  <div class="hero-buttons"><a class="btn primary" href="#compare"><span class="button-symbol">✦</span> Explore Smart Compare</a><a class="btn outline" href="#how"><span class="button-symbol">⌘</span> See how it works</a></div>
  <div class="proof"><span>Source-aware research</span><span>Clear side-by-side comparisons</span><span>Decisions built around you</span></div></div>
 <div class="visual">
-   <div class="orbit-icon oi-search" aria-label="Research">⌕</div>
-   <div class="orbit-icon oi-chart" aria-label="Smart insights">✧</div>
-   <div class="orbit-icon oi-shield" aria-label="Trusted sources">✓</div>
-   <svg class="atom-wrap-orbit" viewBox="0 0 520 210" aria-hidden="true">
-     <defs><linearGradient id="atomWrapGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#20d9d1"/><stop offset="48%" stop-color="#4ce0d2"/><stop offset="72%" stop-color="#ff9b52"/><stop offset="100%" stop-color="#ff9b52"/></linearGradient></defs>
-     <ellipse cx="260" cy="105" rx="245" ry="54" fill="none" stroke="url(#atomWrapGradient)" stroke-width="4"/>
+   <svg class="atom-art" viewBox="0 0 520 520" role="img" aria-label="Glowing atom with three moving electrons">
+     <defs>
+       <linearGradient id="atomCyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eaffff"/><stop offset="38%" stop-color="#4ce0d2"/><stop offset="100%" stop-color="#00aeb5"/></linearGradient>
+       <linearGradient id="atomOrange" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ff9b52"/><stop offset="50%" stop-color="#ffe0bd"/><stop offset="100%" stop-color="#ff9b52"/></linearGradient>
+       <radialGradient id="atomNucleusNew"><stop offset="0%" stop-color="#f3ffff"/><stop offset="38%" stop-color="#4ce0d2"/><stop offset="100%" stop-color="#008e9a"/></radialGradient>
+       <filter id="atomGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+       <filter id="electronGlow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+       <path id="atomPathVertical" d="M260 80 C365 80 365 440 260 440 C155 440 155 80 260 80 Z"/>
+       <path id="atomPathCyan" d="M65 170 C95 70 425 270 455 350 C485 450 155 250 65 170 Z"/>
+       <path id="atomPathOrange" d="M65 350 C95 450 425 250 455 170 C485 70 155 270 65 350 Z"/>
+     </defs>
+     <g fill="none" stroke-width="4" filter="url(#atomGlow)">
+       <ellipse cx="260" cy="260" rx="78" ry="180" stroke="url(#atomCyan)"/>
+       <ellipse cx="260" cy="260" rx="205" ry="78" transform="rotate(28 260 260)" stroke="url(#atomCyan)"/>
+       <ellipse cx="260" cy="260" rx="205" ry="78" transform="rotate(-28 260 260)" stroke="url(#atomOrange)"/>
+     </g>
+     <circle cx="260" cy="260" r="45" fill="url(#atomNucleusNew)" filter="url(#atomGlow)"/>
+     <circle cx="244" cy="243" r="10" fill="#ffffff" opacity=".8"/>
+     <g filter="url(#electronGlow)">
+       <circle r="18" fill="url(#atomCyan)" stroke="#c9ffff" stroke-width="2">
+         <animateMotion dur="10s" repeatCount="indefinite"><mpath href="#atomPathVertical"/></animateMotion>
+       </circle>
+       <circle r="18" fill="url(#atomCyan)" stroke="#c9ffff" stroke-width="2">
+         <animateMotion dur="12s" repeatCount="indefinite"><mpath href="#atomPathCyan"/></animateMotion>
+       </circle>
+       <circle r="18" fill="url(#atomOrange)" stroke="#fff0df" stroke-width="2">
+         <animateMotion dur="11s" repeatCount="indefinite"><mpath href="#atomPathOrange"/></animateMotion>
+       </circle>
+     </g>
    </svg>
-   <div class="atom-core" aria-label="SmartHub intelligence">
-     <svg viewBox="0 0 220 220" role="img" aria-label="Atom symbol">
-       <defs><radialGradient id="atomNucleus"><stop offset="0%" stop-color="#eaffff"/><stop offset="35%" stop-color="#4ce0d2"/><stop offset="100%" stop-color="#07999f"/></radialGradient></defs>
-       <g fill="none" stroke="#4ce0d2" stroke-width="3.5" opacity=".98">
-         <ellipse cx="110" cy="110" rx="82" ry="34"/>
-         <ellipse cx="110" cy="110" rx="82" ry="34" transform="rotate(60 110 110)"/>
-         <ellipse cx="110" cy="110" rx="82" ry="34" transform="rotate(-60 110 110)"/>
-       </g>
-       <circle cx="110" cy="110" r="17" fill="url(#atomNucleus)"/>
-       <circle cx="110" cy="110" r="25" fill="none" stroke="#4ce0d2" stroke-opacity=".35" stroke-width="2"/>
-     </svg>
-   </div>
    <div class="base-glow"></div>
  </div>
 </section>
