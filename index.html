@@ -1424,6 +1424,38 @@ section{
   .hero .energy-orbit:after{inset:13px 5px}
 }
 
+
+/* Remove rectangular clipping around the SmartHub X hero artwork */
+.hero,
+.hero .visual{
+  overflow:visible !important;
+  clip-path:none !important;
+  -webkit-mask-image:none !important;
+  mask-image:none !important;
+}
+.hero .visual{
+  isolation:isolate;
+  padding:22px 18px !important;
+  box-sizing:content-box;
+}
+.hero .orbit,
+.hero .energy-orbit,
+.hero .base-glow,
+.hero .orbit-icon{
+  clip-path:none !important;
+}
+@media(max-width:600px){
+  .hero .visual{
+    width:auto !important;
+    min-height:330px !important;
+    height:330px !important;
+    margin:12px -8px 0 !important;
+    padding:8px !important;
+    overflow:visible !important;
+  }
+  .hero .energy-orbit{width:116% !important}
+}
+
 </style>
 </head>
 <body>
