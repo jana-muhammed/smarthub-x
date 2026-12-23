@@ -1246,6 +1246,125 @@ section{
   .hero .core span{font-size:2.65rem !important}
 }
 
+
+/* SmartHub X — visual direction inspired by the approved mobile concept */
+.logo{
+  width:42px !important;height:42px !important;border-radius:0 !important;
+  background:transparent !important;color:var(--cyan) !important;
+  font-size:2.45rem !important;font-weight:900;line-height:1;
+  text-shadow:0 0 9px #4ce0d2,0 0 24px #20c9bf99;
+  box-shadow:none !important;
+}
+.logo:after{display:none !important}
+.hero-buttons .button-symbol{font-size:1.35rem;line-height:1;color:var(--cyan);text-shadow:0 0 12px #4ce0d288}
+.hero-buttons .primary .button-symbol{color:#eaffff}
+.hero .visual{
+  min-height:440px;position:relative;isolation:isolate;
+  display:grid;place-items:center;overflow:hidden;
+}
+.hero .orbit{
+  width:330px;height:330px;border:1px solid #4ce0d244;
+  border-radius:50%;box-shadow:0 0 55px #0b999025,inset 0 0 50px #0b999018;
+  animation:none;
+}
+.hero .orbit:before{
+  inset:0;border:0;border-radius:50%;
+  background:repeating-linear-gradient(0deg,transparent 0 31px,#4ce0d21a 32px 33px),
+             repeating-linear-gradient(90deg,transparent 0 31px,#4ce0d21a 32px 33px);
+  mask-image:radial-gradient(circle,transparent 0 45%,#000 46% 100%);
+  animation:none;
+}
+.hero .orbit:after{display:none}
+.hero .core{
+  width:220px !important;height:220px !important;border-radius:50% !important;
+  transform:none !important;overflow:hidden;
+  background:
+    radial-gradient(circle at 32% 24%,#6ef7e866 0 2%,transparent 20%),
+    radial-gradient(circle at 38% 34%,#147783 0,#0b4654 45%,#041c2a 76%) !important;
+  border:1px solid #70f5e7cc !important;
+  box-shadow:0 0 35px #20c9bf66,inset -18px -12px 38px #00151eaa,inset 12px 10px 30px #4ce0d244 !important;
+  animation:hubBreath 5s ease-in-out infinite !important;
+}
+.hero .core:before{
+  inset:0 !important;border:0 !important;border-radius:50% !important;
+  transform:none !important;box-shadow:none !important;
+  background:
+   repeating-linear-gradient(0deg,transparent 0 24px,#72e9df22 25px 26px),
+   repeating-linear-gradient(90deg,transparent 0 24px,#72e9df22 25px 26px);
+  mask-image:radial-gradient(ellipse,transparent 0 42%,#000 43% 100%);
+}
+.hero .core:after{
+  width:220px;height:220px;top:0;right:0;border-radius:50%;
+  background:radial-gradient(ellipse at 35% 35%,transparent 45%,#00141c99 100%);
+  box-shadow:none;
+}
+.hero .core span{
+  font-size:5rem !important;letter-spacing:-6px !important;
+  color:#43f5e8 !important;text-shadow:0 0 15px #4ce0d2,0 0 38px #20c9bf !important;
+}
+.hero .orbit-icon{
+  width:76px;height:76px;border-radius:17px;
+  background:linear-gradient(145deg,#0d3d4aee,#061f2bf2);
+  border:1px solid #57e9e0bb;color:#5ce9df;
+  font-size:2.8rem;box-shadow:0 0 26px #20c9bf3c;
+  animation:iconFloat 5s ease-in-out infinite;
+}
+.hero .oi-search{top:20%;left:9%}
+.hero .oi-chart{top:18%;right:10%;animation-delay:-1.6s}
+.hero .oi-shield{bottom:17%;right:11%;animation-delay:-3s}
+.hero .energy-orbit{
+  position:absolute;width:94%;height:105px;border:3px solid transparent;
+  border-top-color:#ff9b52;border-bottom-color:#18cfc8;
+  border-radius:50%;transform:rotate(-12deg);
+  filter:drop-shadow(0 0 8px #ff9b52aa) drop-shadow(0 0 9px #4ce0d277);
+  z-index:3;pointer-events:none;
+}
+.hero .base-glow{
+  position:absolute;bottom:7%;width:54%;height:20px;border-radius:50%;
+  background:#21d9d0;filter:blur(22px);opacity:.55;
+}
+@media(max-width:600px){
+ .logo{width:36px !important;height:36px !important;font-size:2.15rem !important}
+ .hero .visual{min-height:300px !important;height:300px;margin-top:14px}
+ .hero .orbit{width:245px;height:245px}
+ .hero .core{width:158px !important;height:158px !important}
+ .hero .core span{font-size:4rem !important}
+ .hero .orbit-icon{width:55px;height:55px;border-radius:13px;font-size:2rem}
+ .hero .oi-search{top:15%;left:5%}
+ .hero .oi-chart{top:13%;right:5%}
+ .hero .oi-shield{bottom:13%;right:7%}
+ .hero .energy-orbit{height:72px;width:100%}
+ .hero .base-glow{bottom:4%;width:60%}
+ .steps{
+   display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+   gap:0 !important;position:relative;margin-top:25px;
+ }
+ .steps:before{
+   content:"";position:absolute;left:12%;right:12%;top:20px;height:2px;
+   background:linear-gradient(90deg,var(--cyan),var(--orange),var(--cyan));
+   box-shadow:0 0 10px #4ce0d255;z-index:0;
+ }
+ .step{
+   background:transparent !important;border:0 !important;border-radius:0 !important;
+   box-shadow:none !important;padding:0 2px !important;min-height:0 !important;
+   text-align:center !important;position:relative;z-index:1;
+ }
+ .step:before{display:none !important}
+ .step-icon{display:none !important}
+ .step-num{
+   display:grid !important;place-items:center;margin:0 auto 10px;
+   width:42px;height:42px;border-radius:50%;
+   border:2px solid var(--cyan);background:#06212b;
+   color:#f4ffff;font-size:1.05rem !important;letter-spacing:0;
+   box-shadow:0 0 16px #20c9bf44;
+ }
+ .step:nth-child(even) .step-num{border-color:var(--orange);box-shadow:0 0 16px #ff9b5244}
+ .step h3{font-size:.8rem !important;margin:0 !important;white-space:normal}
+ .step p{display:none}
+ .step.active .step-num{background:#0d5960;box-shadow:0 0 22px #20c9bf77}
+ .step-detail{margin-top:18px;padding:14px !important}
+}
+
 </style>
 </head>
 <body>
@@ -1259,17 +1378,17 @@ section{
  <div><div class="eyebrow"><span class="dot"></span> Intelligence that moves you forward</div>
  <h1>Make your next decision <span class="gradient">your smartest one.</span></h1>
  <p class="lead">Research less. Understand more. SmartHub helps you compare options, check trustworthy sources, and choose with confidence — without the noise.</p>
- <div class="hero-buttons"><a class="btn primary" href="#compare">Explore Smart Compare ↗</a><a class="btn outline" href="#how">See how it works</a></div>
+ <div class="hero-buttons"><a class="btn primary" href="#compare"><span class="button-symbol">✦</span> Explore Smart Compare</a><a class="btn outline" href="#how"><span class="button-symbol">⌘</span> See how it works</a></div>
  <div class="proof"><span>Source-aware research</span><span>Clear side-by-side comparisons</span><span>Decisions built around you</span></div></div>
 <div class="visual">
   <div class="orbit"></div>
-
-  <div class="orbit-icon oi-phone">▯</div>
-  <div class="orbit-icon oi-laptop">▱</div>
-  <div class="orbit-icon oi-home">⌂</div>
-  <div class="orbit-icon oi-globe">◎</div>
-
+  <div class="globe-grid"></div>
+  <div class="orbit-icon oi-search" aria-label="Research">⌕</div>
+  <div class="orbit-icon oi-chart" aria-label="Analysis">▥</div>
+  <div class="orbit-icon oi-shield" aria-label="Trusted sources">✓</div>
+  <div class="energy-orbit"></div>
   <div class="core"><span>S</span></div>
+  <div class="base-glow"></div>
 </div>
 </section>
 <section id="features"><div class="wrap"><div class="section-head"><div class="eyebrow">Built for real decisions</div><h2>More than answers. <span class="gradient">A clearer way forward.</span></h2><p>SmartHub turns scattered information into useful, understandable decisions.</p></div>
