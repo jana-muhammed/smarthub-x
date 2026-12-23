@@ -1365,6 +1365,65 @@ section{
  .step-detail{margin-top:18px;padding:14px !important}
 }
 
+
+/* Fine alignment and motion tuning for the SmartHub X hero */
+.hero .visual{position:relative}
+.hero .orbit{
+  left:50% !important;top:50% !important;
+  transform:translate(-50%,-50%) !important;
+}
+.hero .core{
+  position:absolute !important;
+  left:50% !important;top:50% !important;
+  transform:translate(-50%,-50%) !important;
+  margin:0 !important;
+}
+.hero .energy-orbit{
+  left:50% !important;top:50% !important;
+  width:108% !important;height:118px !important;
+  border:2px solid #31d9d0 !important;
+  border-radius:50% !important;
+  transform:translate(-50%,-50%) rotate(-12deg) !important;
+  background:transparent !important;
+  box-shadow:0 0 10px #20c9bf55,inset 0 0 10px #20c9bf12;
+  filter:drop-shadow(0 0 6px #4ce0d277);
+}
+.hero .energy-orbit:before,
+.hero .energy-orbit:after{
+  content:"";position:absolute;inset:9px -5px;
+  border:2px solid transparent;border-radius:50%;
+  border-top-color:#ff9b52;border-bottom-color:#ff9b52;
+  transform:rotate(7deg);
+  filter:drop-shadow(0 0 6px #ff9b5288);
+}
+.hero .energy-orbit:after{
+  inset:17px 7px;border-width:1px;
+  border-top-color:#4ce0d277;border-bottom-color:#4ce0d277;
+  transform:rotate(-4deg);
+  filter:none;
+}
+.hero .orbit-icon{
+  animation:iconFloat 5s ease-in-out infinite !important;
+  will-change:transform;
+}
+.hero .oi-chart{animation-delay:-1.6s !important}
+.hero .oi-shield{animation-delay:-3s !important}
+.hero-buttons .button-symbol,
+.hero-buttons .btn .button-symbol{
+  animation:none !important;transform:none !important;
+}
+@media(max-width:600px){
+  .hero .visual{position:relative}
+  .hero .orbit{left:50% !important;top:50% !important}
+  .hero .core{left:50% !important;top:50% !important}
+  .hero .energy-orbit{
+    left:50% !important;top:50% !important;
+    width:112% !important;height:88px !important;
+  }
+  .hero .energy-orbit:before{inset:7px -4px}
+  .hero .energy-orbit:after{inset:13px 5px}
+}
+
 </style>
 </head>
 <body>
@@ -1384,7 +1443,7 @@ section{
   <div class="orbit"></div>
   <div class="globe-grid"></div>
   <div class="orbit-icon oi-search" aria-label="Research">⌕</div>
-  <div class="orbit-icon oi-chart" aria-label="Analysis">▥</div>
+  <div class="orbit-icon oi-chart" aria-label="Smart insights">✧</div>
   <div class="orbit-icon oi-shield" aria-label="Trusted sources">✓</div>
   <div class="energy-orbit"></div>
   <div class="core"><span>S</span></div>
