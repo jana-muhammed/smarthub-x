@@ -1071,6 +1071,129 @@ section{
  .orbit{width:min(225px,76vw)}.float-card{max-width:125px;font-size:.61rem}
 }
 
+
+/* SmartHub X — calm, minimal mobile home */
+@media (max-width: 600px) {
+  header { overflow: visible; }
+  .nav {
+    min-height: 68px !important;
+    height: 68px !important;
+    padding: 0 !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+  .brand {
+    order: 1 !important;
+    width: auto !important;
+    min-height: 0 !important;
+    font-size: 1.12rem !important;
+  }
+  .logo { flex-basis: 34px; }
+  .menu {
+    display: block !important;
+    order: 2 !important;
+    margin-left: auto;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #087e83;
+    border-radius: 12px;
+    background: #092a34;
+    color: var(--cyan);
+    font-size: 1.45rem;
+    line-height: 1;
+  }
+  .nav-actions { display: none !important; }
+  .nav nav {
+    display: none !important;
+    order: 3 !important;
+    position: absolute;
+    top: 68px;
+    left: 14px;
+    right: 14px;
+    width: auto !important;
+    padding: 12px !important;
+    flex: none !important;
+    flex-direction: column;
+    gap: 0 !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    background: #09232d;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 18px 40px #0008;
+    z-index: 30;
+  }
+  .nav.menu-open nav { display: flex !important; }
+  .nav nav a { padding: 10px 8px; }
+  .hero {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    min-height: 0 !important;
+    padding: 38px 0 28px !important;
+  }
+  .hero > div:first-child { text-align: left; }
+  .hero .eyebrow { display: none !important; }
+  .hero h1 {
+    max-width: 560px;
+    margin: 0 0 14px !important;
+    font-size: clamp(2.35rem, 10.5vw, 3.15rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -1.7px !important;
+  }
+  .hero .lead {
+    max-width: 440px;
+    margin: 0;
+    font-size: .96rem !important;
+    line-height: 1.6;
+  }
+  .hero-buttons {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    margin: 20px 0 0 !important;
+  }
+  .hero-buttons .btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px !important;
+    font-size: .9rem !important;
+  }
+  .hero .proof { display: none !important; }
+  .hero .visual {
+    width: 100%;
+    min-height: 205px !important;
+    height: 205px;
+    margin: 10px auto 0;
+    overflow: hidden !important;
+  }
+  .hero .orbit {
+    width: 190px !important;
+    height: 190px !important;
+    border-color: #42c9c033 !important;
+    box-shadow: 0 0 35px #0b999018 !important;
+    animation: none !important;
+  }
+  .hero .orbit:before,
+  .hero .orbit:after { display: none !important; }
+  .hero .orbit-icon { display: none !important; }
+  .hero .core {
+    width: 94px !important;
+    height: 94px !important;
+    border-radius: 50% !important;
+    transform: none !important;
+    animation: none !important;
+    box-shadow: 0 0 35px #20c9bf3d !important;
+  }
+  .hero .core span {
+    transform: none !important;
+    font-size: 2rem !important;
+  }
+  .hero .float-card { display: none !important; }
+}
+
 </style>
 </head>
 <body>
