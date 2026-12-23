@@ -1478,6 +1478,23 @@ section{
  .hero .visual .atom-core{width:150px;height:150px}
 }
 
+
+/* Keep the atom centerpiece perfectly still; animate only the surrounding icons */
+.hero .visual .atom-core{
+  animation:none !important;
+  translate:0 0 !important;
+}
+.hero .visual .orbit-icon{
+  animation:iconFloat 5s ease-in-out infinite !important;
+  will-change:transform;
+}
+.hero .visual .oi-chart{animation-delay:-1.6s !important}
+.hero .visual .oi-shield{animation-delay:-3s !important}
+@media(prefers-reduced-motion:reduce){
+  .hero .visual .atom-core,
+  .hero .visual .orbit-icon{animation:none !important}
+}
+
 </style>
 </head>
 <body>
