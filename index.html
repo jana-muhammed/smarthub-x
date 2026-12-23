@@ -464,6 +464,561 @@ button:disabled{cursor:wait;opacity:.6}
     overflow-wrap:anywhere;
   }
    }
+/* SMART HUB X — FUTURISTIC RESPONSIVE DESIGN */
+
+.visual{
+  isolation:isolate;
+  overflow:visible;
+}
+
+.orbit{
+  animation:orbitGlow 5s ease-in-out infinite;
+}
+
+@keyframes orbitGlow{
+  50%{
+    box-shadow:0 0 85px #0b999044,
+    inset 0 0 75px #0b99902c;
+  }
+}
+
+.core{
+  position:relative;
+  animation:coreFloat 5s ease-in-out infinite,
+            corePulse 4s ease-in-out infinite;
+}
+
+.core span{
+  font-size:2.6rem;
+  font-weight:900;
+  transform:none;
+  text-shadow:0 0 20px var(--cyan);
+}
+
+.orbit-icon{
+  position:absolute;
+  z-index:3;
+  width:58px;
+  height:58px;
+  display:grid;
+  place-items:center;
+  border:1px solid #4ce0d288;
+  border-radius:16px;
+  background:rgba(7,43,54,.94);
+  color:var(--cyan);
+  font-size:2rem;
+  box-shadow:0 0 25px #20c9bf35;
+  animation:iconFloat 4s ease-in-out infinite;
+}
+
+.oi-phone{top:12%;right:22%}
+.oi-laptop{top:34%;right:0;animation-delay:-1s}
+.oi-home{bottom:17%;right:8%;animation-delay:-2s}
+.oi-globe{bottom:12%;left:18%;animation-delay:-3s}
+
+@keyframes iconFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -9px}
+}
+
+.float-card{
+  animation:cardFloat 6s ease-in-out infinite;
+  transition:border-color .3s,box-shadow .3s;
+}
+
+.float-card:hover{
+  border-color:var(--cyan);
+  box-shadow:0 0 28px #4ce0d244;
+}
+
+.card{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 15px 40px #20c9bf18;
+}
+
+.icon,.step-icon{
+  animation:iconFloat 5s ease-in-out infinite;
+}
+
+.card:nth-child(2) .icon,
+.step:nth-child(2) .step-icon{
+  animation-delay:-1.5s;
+}
+
+.card:nth-child(3) .icon,
+.step:nth-child(3) .step-icon{
+  animation-delay:-3s;
+}
+
+.btn{
+  transition:transform .25s,box-shadow .25s,filter .25s;
+}
+
+.primary:hover,.orange:hover{
+  box-shadow:0 0 28px #4ce0d255;
+}
+
+section{
+  scroll-margin-top:90px;
+}
+
+.cards,.steps,.pricing{
+  align-items:stretch;
+}
+
+.card p,.step p{
+  overflow-wrap:anywhere;
+}
+
+/* TABLET */
+@media(max-width:850px){
+
+  .wrap{
+    width:calc(100% - 36px);
+  }
+
+  .nav{
+    height:auto;
+    min-height:76px;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    padding:12px 0;
+    gap:12px;
+  }
+
+  .brand{order:1}
+  .menu{display:none!important}
+
+  .nav nav{
+    order:3;
+    display:flex;
+    width:100%;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px 24px;
+    font-size:.88rem;
+  }
+
+  .nav-actions{order:2}
+
+  .hero{
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    padding:65px 0;
+    min-height:0;
+  }
+
+  h1{
+    font-size:clamp(2.5rem,5vw,3.7rem);
+    letter-spacing:-2px;
+  }
+
+  .visual{
+    min-height:350px;
+    min-width:0;
+  }
+
+  .orbit{
+    width:min(310px,90%);
+    aspect-ratio:1;
+    height:auto;
+  }
+
+  .cards{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .steps{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .compare-grid{
+    grid-template-columns:1fr;
+  }
+
+  .pricing{
+    grid-template-columns:1fr;
+  }
+}
+
+/* MOBILE AND IPHONE */
+@media(max-width:600px){
+
+  .wrap{
+    width:calc(100% - 30px);
+  }
+
+  header{
+    overflow:visible;
+  }
+
+  .nav{
+    display:grid;
+    grid-template-columns:1fr;
+    height:auto;
+    padding:13px 0;
+    gap:12px;
+  }
+
+  .brand{
+    width:100%;
+    font-size:1.2rem;
+    gap:10px;
+  }
+
+  .logo{
+    width:40px;
+    height:40px;
+    flex-shrink:0;
+  }
+
+  .nav-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    width:100%;
+    gap:9px;
+  }
+
+  .nav-actions .btn{
+    width:100%;
+    min-width:0;
+    padding:10px 5px;
+    font-size:.76rem;
+  }
+
+  .nav-actions .outline{
+    display:inline-flex;
+  }
+
+  .nav nav{
+    order:3;
+    width:100%;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:9px 17px;
+    padding:8px 0 3px;
+    font-size:.79rem;
+  }
+
+  .nav nav a{
+    white-space:nowrap;
+  }
+
+  .hero{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:28px;
+    padding:48px 0 38px;
+    min-height:0;
+  }
+
+  .hero>div:first-child{
+    width:100%;
+  }
+
+  .eyebrow{
+    font-size:.72rem;
+    letter-spacing:1.3px;
+  }
+
+  h1{
+    font-size:clamp(2.4rem,10vw,3.2rem);
+    line-height:1.08;
+    letter-spacing:-1.8px;
+    margin:19px 0;
+  }
+
+  .lead{
+    font-size:.96rem;
+    line-height:1.8;
+  }
+
+  .hero-buttons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+    margin:22px 0;
+  }
+
+  .hero-buttons .btn{
+    width:100%;
+    min-width:0;
+    min-height:58px;
+    padding:10px 7px;
+    font-size:.78rem;
+    text-align:center;
+  }
+
+  .proof{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:9px;
+    font-size:.84rem;
+  }
+
+  .visual{
+    width:100%;
+    min-height:310px;
+    overflow:hidden;
+    border-radius:20px;
+  }
+
+  .orbit{
+    width:265px;
+    height:265px;
+    max-width:85vw;
+  }
+
+  .core{
+    width:115px;
+    height:115px;
+    border-radius:27px;
+  }
+
+  .core span{
+    font-size:2.3rem;
+  }
+
+  .orbit-icon{
+    width:43px;
+    height:43px;
+    font-size:1.5rem;
+    border-radius:12px;
+  }
+
+  .float-card{
+    padding:9px 11px;
+    font-size:.68rem;
+    max-width:145px;
+  }
+
+  .fc1{top:5px;right:0}
+  .fc2{bottom:28px;left:0}
+  .fc3{bottom:0;right:0}
+
+  section{
+    padding:52px 0;
+  }
+
+  .section-head{
+    margin-bottom:27px;
+  }
+
+  .section-head h2{
+    font-size:clamp(1.8rem,7.5vw,2.35rem);
+    line-height:1.2;
+    letter-spacing:-1px;
+  }
+
+  .section-head p{
+    font-size:.88rem;
+    line-height:1.7;
+  }
+
+  .cards{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:13px;
+  }
+
+  .card{
+    width:100%;
+    min-width:0;
+    padding:19px;
+    border-radius:17px;
+  }
+
+  .card h3{
+    font-size:1rem;
+  }
+
+  .card p{
+    font-size:.85rem;
+    line-height:1.7;
+  }
+
+  .icon{
+    width:42px;
+    height:42px;
+    margin-bottom:13px;
+  }
+
+  .steps{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:11px;
+  }
+
+  .step{
+    width:100%;
+    min-height:0;
+    padding:17px;
+  }
+
+  .step-detail{
+    display:flex;
+    gap:12px;
+    padding:16px;
+    align-items:flex-start;
+  }
+
+  .step-detail .big{
+    flex-shrink:0;
+    font-size:1.7rem;
+  }
+
+  .compare-shell{
+    padding:14px;
+    border-radius:19px;
+  }
+
+  .compare-top{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:9px;
+  }
+
+  .compare-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:13px;
+  }
+
+  .form-panel,.results{
+    width:100%;
+    min-width:0;
+    padding:15px;
+  }
+
+  .field{
+    margin-bottom:15px;
+  }
+
+  .field input,.field select{
+    width:100%;
+    min-height:47px;
+    font-size:.9rem;
+  }
+
+  .tool-actions{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:9px;
+  }
+
+  .tool-actions .btn{
+    width:100%;
+    min-height:43px;
+  }
+
+  .history-item{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .follow-row{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+  }
+
+  .follow-row input,.follow-row .btn{
+    width:100%;
+    min-width:0;
+    min-height:46px;
+  }
+
+  .suggestions{
+    display:grid;
+    grid-template-columns:1fr;
+  }
+
+  .suggestions button{
+    width:100%;
+    text-align:left;
+  }
+
+  .pricing{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:13px;
+  }
+
+  .plan{
+    width:100%;
+    padding:21px 17px;
+  }
+
+  .faq{
+    width:100%;
+  }
+
+  .faq details{
+    padding:16px 0;
+  }
+
+  .faq-ai{
+    padding:15px;
+  }
+
+  .cta{
+    padding:27px 16px;
+  }
+
+  .foot{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+  }
+
+  .result-content{
+    overflow-wrap:anywhere;
+  }
+}
+
+/* SMALL PHONES */
+@media(max-width:380px){
+
+  .nav-actions .btn{
+    font-size:.69rem;
+  }
+
+  .hero-buttons{
+    grid-template-columns:1fr;
+  }
+
+  h1{
+    font-size:2.35rem;
+  }
+
+  .visual{
+    min-height:285px;
+  }
+
+  .orbit{
+    width:235px;
+    height:235px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media(prefers-reduced-motion:reduce){
+  .orbit-icon,.core,.logo,.icon,.step-icon,.float-card{
+    animation:none!important;
+  }
+             }
 </style>
 </head>
 <body>
