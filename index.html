@@ -1456,6 +1456,28 @@ section{
   .hero .energy-orbit{width:116% !important}
 }
 
+
+/* Approved atom centerpiece — replace previous rings with one clean orbit */
+.hero .visual .orbit,.hero .visual .globe-grid,.hero .visual .energy-orbit{display:none !important}
+.hero .visual .atom-wrap-orbit{
+ position:absolute;left:50%;top:50%;width:112%;height:auto;
+ transform:translate(-50%,-50%) rotate(-12deg);z-index:3;
+ overflow:visible;pointer-events:none;filter:drop-shadow(0 0 7px #4ce0d288);
+}
+.hero .visual .atom-core{
+ position:absolute;left:50%;top:50%;width:190px;height:190px;
+ transform:translate(-50%,-50%);z-index:2;display:grid;place-items:center;
+ background:transparent;border:0;box-shadow:none;
+ animation:atomFloat 5s ease-in-out infinite;
+}
+.hero .visual .atom-core svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 12px #20c9bf66)}
+@keyframes atomFloat{50%{translate:0 -7px}}
+.hero .visual .base-glow{z-index:1}
+@media(max-width:600px){
+ .hero .visual .atom-wrap-orbit{width:116%}
+ .hero .visual .atom-core{width:150px;height:150px}
+}
+
 </style>
 </head>
 <body>
@@ -1472,15 +1494,27 @@ section{
  <div class="hero-buttons"><a class="btn primary" href="#compare"><span class="button-symbol">✦</span> Explore Smart Compare</a><a class="btn outline" href="#how"><span class="button-symbol">⌘</span> See how it works</a></div>
  <div class="proof"><span>Source-aware research</span><span>Clear side-by-side comparisons</span><span>Decisions built around you</span></div></div>
 <div class="visual">
-  <div class="orbit"></div>
-  <div class="globe-grid"></div>
-  <div class="orbit-icon oi-search" aria-label="Research">⌕</div>
-  <div class="orbit-icon oi-chart" aria-label="Smart insights">✧</div>
-  <div class="orbit-icon oi-shield" aria-label="Trusted sources">✓</div>
-  <div class="energy-orbit"></div>
-  <div class="core"><span>S</span></div>
-  <div class="base-glow"></div>
-</div>
+   <div class="orbit-icon oi-search" aria-label="Research">⌕</div>
+   <div class="orbit-icon oi-chart" aria-label="Smart insights">✧</div>
+   <div class="orbit-icon oi-shield" aria-label="Trusted sources">✓</div>
+   <svg class="atom-wrap-orbit" viewBox="0 0 520 210" aria-hidden="true">
+     <defs><linearGradient id="atomWrapGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#20d9d1"/><stop offset="48%" stop-color="#4ce0d2"/><stop offset="72%" stop-color="#ff9b52"/><stop offset="100%" stop-color="#ff9b52"/></linearGradient></defs>
+     <ellipse cx="260" cy="105" rx="245" ry="54" fill="none" stroke="url(#atomWrapGradient)" stroke-width="4"/>
+   </svg>
+   <div class="atom-core" aria-label="SmartHub intelligence">
+     <svg viewBox="0 0 220 220" role="img" aria-label="Atom symbol">
+       <defs><radialGradient id="atomNucleus"><stop offset="0%" stop-color="#eaffff"/><stop offset="35%" stop-color="#4ce0d2"/><stop offset="100%" stop-color="#07999f"/></radialGradient></defs>
+       <g fill="none" stroke="#4ce0d2" stroke-width="3.5" opacity=".98">
+         <ellipse cx="110" cy="110" rx="82" ry="34"/>
+         <ellipse cx="110" cy="110" rx="82" ry="34" transform="rotate(60 110 110)"/>
+         <ellipse cx="110" cy="110" rx="82" ry="34" transform="rotate(-60 110 110)"/>
+       </g>
+       <circle cx="110" cy="110" r="17" fill="url(#atomNucleus)"/>
+       <circle cx="110" cy="110" r="25" fill="none" stroke="#4ce0d2" stroke-opacity=".35" stroke-width="2"/>
+     </svg>
+   </div>
+   <div class="base-glow"></div>
+ </div>
 </section>
 <section id="features"><div class="wrap"><div class="section-head"><div class="eyebrow">Built for real decisions</div><h2>More than answers. <span class="gradient">A clearer way forward.</span></h2><p>SmartHub turns scattered information into useful, understandable decisions.</p></div>
  <div class="cards">
