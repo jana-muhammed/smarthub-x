@@ -1538,9 +1538,9 @@ section{
        <radialGradient id="atomNucleusNew"><stop offset="0%" stop-color="#f3ffff"/><stop offset="38%" stop-color="#4ce0d2"/><stop offset="100%" stop-color="#008e9a"/></radialGradient>
        <filter id="atomGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
        <filter id="electronGlow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-       <path id="atomPathVertical" d="M260 80 C365 80 365 440 260 440 C155 440 155 80 260 80 Z"/>
-       <path id="atomPathCyan" d="M65 170 C95 70 425 270 455 350 C485 450 155 250 65 170 Z"/>
-       <path id="atomPathOrange" d="M65 350 C95 450 425 250 455 170 C485 70 155 270 65 350 Z"/>
+       <path id="atomPathVertical" d="M260 80 C303 80 338 160 338 260 C338 360 303 440 260 440 C217 440 182 360 182 260 C182 160 217 80 260 80 Z"/>
+       <path id="atomPathCyan" d="M465 260 C465 303 373 338 260 338 C147 338 55 303 55 260 C55 217 147 182 260 182 C373 182 465 217 465 260 Z" transform="rotate(28 260 260)"/>
+       <path id="atomPathOrange" d="M465 260 C465 303 373 338 260 338 C147 338 55 303 55 260 C55 217 147 182 260 182 C373 182 465 217 465 260 Z" transform="rotate(-28 260 260)"/>
      </defs>
      <g fill="none" stroke-width="4" filter="url(#atomGlow)">
        <ellipse cx="260" cy="260" rx="78" ry="180" stroke="url(#atomCyan)"/>
