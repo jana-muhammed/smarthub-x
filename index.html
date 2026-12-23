@@ -1194,6 +1194,58 @@ section{
   .hero .float-card { display: none !important; }
 }
 
+
+/* SmartHub X — refined AI centerpiece */
+.hero .core{
+  position:relative;
+  overflow:visible;
+  border-radius:50% !important;
+  transform:none !important;
+  background:radial-gradient(circle at 34% 27%,#176d75 0%,#0b3b47 48%,#061d29 100%) !important;
+  border:1px solid #67eee0aa !important;
+  box-shadow:0 0 28px #20c9bf35,inset 0 0 28px #4ce0d21c !important;
+  animation:hubBreath 5s ease-in-out infinite !important;
+}
+.hero .core:before{
+  content:"";
+  position:absolute;
+  inset:-12px;
+  border:1px solid #4ce0d255;
+  border-radius:50%;
+  transform:scaleX(1.16) rotate(-24deg);
+  box-shadow:0 0 18px #20c9bf18;
+}
+.hero .core:after{
+  content:"";
+  position:absolute;
+  width:8px;
+  height:8px;
+  top:13%;
+  right:18%;
+  border-radius:50%;
+  background:var(--orange);
+  box-shadow:0 0 13px #ff9b52aa;
+}
+.hero .core span{
+  position:relative;
+  z-index:1;
+  transform:none !important;
+  color:var(--cyan);
+  font-size:2.8rem !important;
+  font-weight:850;
+  letter-spacing:-3px;
+  text-shadow:0 0 20px #4ce0d288;
+}
+@keyframes hubBreath{
+  0%,100%{box-shadow:0 0 28px #20c9bf35,inset 0 0 28px #4ce0d21c}
+  50%{box-shadow:0 0 43px #20c9bf55,inset 0 0 35px #4ce0d233}
+}
+@media(max-width:600px){
+  .hero .core{width:102px !important;height:102px !important}
+  .hero .core:before{inset:-10px}
+  .hero .core span{font-size:2.65rem !important}
+}
+
 </style>
 </head>
 <body>
@@ -1217,7 +1269,7 @@ section{
   <div class="orbit-icon oi-home">⌂</div>
   <div class="orbit-icon oi-globe">◎</div>
 
-  <div class="core"><span>AI</span></div>
+  <div class="core"><span>S</span></div>
 </div>
 </section>
 <section id="features"><div class="wrap"><div class="section-head"><div class="eyebrow">Built for real decisions</div><h2>More than answers. <span class="gradient">A clearer way forward.</span></h2><p>SmartHub turns scattered information into useful, understandable decisions.</p></div>
