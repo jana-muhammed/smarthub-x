@@ -1516,11 +1516,27 @@ section{
   .hero .visual .atom-art animateMotion{display:none}
 }
 
+
+/* SHx illuminated brand mark */
+.shx-logo{
+  display:inline-block;
+  color:var(--cyan);
+  font-size:2rem;
+  line-height:1;
+  font-weight:950;
+  letter-spacing:-2.8px;
+  text-shadow:0 0 4px #eaffff,0 0 9px #4ce0d2,0 0 19px #20c9bf,0 0 34px #20c9bf88;
+  filter:drop-shadow(0 0 7px #4ce0d266);
+  white-space:nowrap;
+}
+.brand{gap:0}
+@media(max-width:600px){.shx-logo{font-size:1.85rem;letter-spacing:-2.5px}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
- <a class="brand" href="#home"><span class="logo">S</span> SmartHub<span class="brand-x"> X</span></a>
+ <a class="brand" href="#home" aria-label="SmartHub X home"><span class="shx-logo">SHx</span></a>
  <nav><a href="#home">Home</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#compare">Compare</a><a href="#pricing">Plans</a><a href="#faq">FAQ</a></nav>
  <div class="nav-actions"><a class="btn outline" href="#pricing">View plans</a><a class="btn primary" href="#compare">Try Smart Compare</a></div><button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="const nav=this.closest('.nav');const open=nav.classList.toggle('menu-open');this.setAttribute('aria-expanded',String(open));this.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');this.textContent=open?'×':'☰'">☰</button>
 </div></header>
@@ -1618,7 +1634,7 @@ section{
  <div class="faq-ai"><h3>Ask SmartHub X AI</h3><p>Ask about how this website works, its comparison flow, or the features described above.</p><div class="follow-row"><input id="faqQuestion" placeholder="Ask a question about SmartHub X"><button class="btn primary" type="button" onclick="askWebsiteAI()">Ask AI</button></div><div id="faqAnswer" class="recommend" hidden aria-live="polite"></div></div>
 </div></div></section>
 </main>
-<footer><div class="wrap foot"><a class="brand" href="#home"><span class="logo">S</span> SmartHub<span class="brand-x"> X</span></a><span>Think clearly. Choose confidently.</span><span>© 2026 SmartHub · Demo experience</span></div></footer>
+<footer><div class="wrap foot"><a class="brand" href="#home" aria-label="SmartHub X home"><span class="shx-logo">SHx</span></a><span>Think clearly. Choose confidently.</span><span>© 2026 SmartHub · Demo experience</span></div></footer>
 <div class="toast" id="toast"></div>
 <script>
 const stepData=[
