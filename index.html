@@ -1538,9 +1538,9 @@ section{
        <radialGradient id="atomNucleusNew"><stop offset="0%" stop-color="#f3ffff"/><stop offset="38%" stop-color="#4ce0d2"/><stop offset="100%" stop-color="#008e9a"/></radialGradient>
        <filter id="atomGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
        <filter id="electronGlow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-       <path id="atomPathVertical" d="M260 80 C303 80 338 160 338 260 C338 360 303 440 260 440 C217 440 182 360 182 260 C182 160 217 80 260 80 Z"/>
-       <path id="atomPathCyan" d="M465 260 C465 303 373 338 260 338 C147 338 55 303 55 260 C55 217 147 182 260 182 C373 182 465 217 465 260 Z" transform="rotate(28 260 260)"/>
-       <path id="atomPathOrange" d="M465 260 C465 303 373 338 260 338 C147 338 55 303 55 260 C55 217 147 182 260 182 C373 182 465 217 465 260 Z" transform="rotate(-28 260 260)"/>
+       <path id="atomPathVertical" d="M338 260 C338 359.4 303.1 440 260 440 C216.9 440 182 359.4 182 260 C182 160.6 216.9 80 260 80 C303.1 80 338 160.6 338 260 Z"/>
+       <path id="atomPathCyan" d="M441 356.24 C420.78 394.28 323.35 382.02 223.38 328.87 C123.42 275.72 58.77 201.79 79 163.76 C99.22 125.72 196.65 137.98 296.62 191.13 C396.58 244.28 461.23 318.21 441 356.24 Z"/>
+       <path id="atomPathOrange" d="M441 163.76 C461.23 201.79 396.58 275.72 296.62 328.87 C196.65 382.02 99.22 394.28 79 356.24 C58.77 318.21 123.42 244.28 223.38 191.13 C323.35 137.98 420.78 125.72 441 163.76 Z"/>
      </defs>
      <g fill="none" stroke-width="4" filter="url(#atomGlow)">
        <ellipse cx="260" cy="260" rx="78" ry="180" stroke="url(#atomCyan)"/>
@@ -1551,13 +1551,13 @@ section{
      <circle cx="244" cy="243" r="10" fill="#ffffff" opacity=".8"/>
      <g filter="url(#electronGlow)">
        <circle r="18" fill="url(#atomCyan)" stroke="#c9ffff" stroke-width="2">
-         <animateMotion dur="10s" repeatCount="indefinite"><mpath href="#atomPathVertical"/></animateMotion>
+         <animateMotion dur="13s" begin="0s" repeatCount="indefinite" calcMode="linear"><mpath href="#atomPathVertical"/></animateMotion>
        </circle>
        <circle r="18" fill="url(#atomCyan)" stroke="#c9ffff" stroke-width="2">
-         <animateMotion dur="12s" repeatCount="indefinite"><mpath href="#atomPathCyan"/></animateMotion>
+         <animateMotion dur="17s" begin="-6s" repeatCount="indefinite" calcMode="linear"><mpath href="#atomPathCyan"/></animateMotion>
        </circle>
        <circle r="18" fill="url(#atomOrange)" stroke="#fff0df" stroke-width="2">
-         <animateMotion dur="11s" repeatCount="indefinite"><mpath href="#atomPathOrange"/></animateMotion>
+         <animateMotion dur="19s" begin="-10s" repeatCount="indefinite" calcMode="linear"><mpath href="#atomPathOrange"/></animateMotion>
        </circle>
      </g>
    </svg>
