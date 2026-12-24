@@ -1550,6 +1550,35 @@ section{
   translate: 0 0 !important;
 }
 
+
+/* Comparison results — structured decision layout */
+.decision-overview{padding:17px 18px;border:1px solid #3acfc04a;border-radius:15px;background:linear-gradient(120deg,#0b3942,#0a2933);margin-bottom:20px}
+.decision-kicker,.option-index{font-size:.68rem;font-weight:900;letter-spacing:1.35px;color:var(--cyan)}
+.decision-overview p{margin:7px 0 0;color:#e5f5f3;font-size:.96rem}
+.options-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}
+.options-heading h4{margin:0;font-size:1.08rem}
+.options-heading span{font-size:.73rem;color:var(--muted)}
+.option-list{display:grid;gap:12px}
+.option-card{border:1px solid var(--line);border-radius:15px;padding:16px;background:linear-gradient(145deg,#0b303a,#081f29)}
+.option-card-top h4{margin:4px 0 0;font-size:1.02rem}
+.option-summary{margin:8px 0 13px;color:#c1d7d6;font-size:.88rem}
+.option-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option-columns>div{min-width:0;padding:11px;border-radius:11px;background:#061d27}
+.option-columns b,.option-meta b{font-size:.75rem}
+.pros-label{color:var(--cyan)}.cons-label{color:#ffb27a}
+.option-columns ul,.verify-panel ul{padding-left:18px;margin:7px 0 0;color:#bcd1d1;font-size:.82rem}
+.option-columns li,.verify-panel li{margin:5px 0}
+.option-meta{display:grid;grid-template-columns:100px 1fr;gap:9px;padding-top:10px;margin-top:10px;border-top:1px solid #ffffff12;font-size:.8rem}
+.option-meta b{color:var(--muted)}.option-meta span{color:#e0eeee}
+.recommend-name{margin:7px 0 4px;color:var(--cyan);font-size:1.05rem}
+.recommend-tradeoff{padding-top:9px;border-top:1px solid #ffffff18}
+.verify-panel,.result-sources{margin-top:14px;padding:15px;border:1px solid var(--line);border-radius:14px;background:#071f29}
+.verify-panel strong,.result-sources strong{color:var(--orange)}
+.result-sources p{margin:8px 0 0;overflow-wrap:anywhere}
+.result-sources a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+.source-status p{margin:5px 0 0;color:#c2d8d7;font-size:.84rem}
+@media(max-width:540px){.option-columns{grid-template-columns:1fr}.option-meta{grid-template-columns:88px 1fr}.options-heading{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -1682,7 +1711,7 @@ function buildComparePrompt(){
  const extra=document.getElementById("extra").value.trim();
  const names={phones:"Smartphones",laptops:"Laptops",internet:"Internet plans",home:"Home appliances"};
  const priorities={value:"overall value",performance:"performance",price:"price",reliability:"reliability"};
- return {title:names[category],prompt:`You are SmartHub X, a careful research and comparison assistant. Compare ${names[category]}.\nBudget: ${budget}.\nMain priority: ${priorities[priority]}.\nAdditional requirements: ${extra||"None"}.\n\nGive a structured comparison, practical recommendation, reasons, trade-offs, and what the user should verify. Never invent current prices, product specifications, availability, ratings, URLs, or sources. Do not create numeric scores unless reliable comparable evidence is explicitly available; otherwise say a reliable numeric score cannot be calculated. If no live web grounding is provided, clearly say that sources were not independently verified and do not invent citations. Separate known general guidance from details requiring current verification. Answer in the user's language.`};
+ return {title:names[category],prompt:`You are SmartHub X, a careful research and comparison assistant. Compare ${names[category]}.\nBudget: ${budget}.\nMain priority: ${priorities[priority]}.\nAdditional requirements: ${extra||"None"}.\n\nReturn ONLY valid JSON (no markdown fences) using this exact structure: {"overview":"short decision summary","options":[{"name":"option name","summary":"short description","pros":["advantage 1","advantage 2"],"cons":["limitation 1"],"best_for":"who this option suits","price_note":"price context or say not verified"}],"recommendation":{"name":"recommended option, or say no clear winner","reason":"why it fits the stated priority","tradeoffs":"what the user gives up"},"verification":["detail the user should verify"],"limitations":"what cannot be confirmed from the available information"}. Include 2 or 3 genuinely useful options. Do not invent exact current prices, availability, ratings, specifications, URLs, or sources. Do not pretend to have searched the live web. If the user's country, exact model, or provider is missing, say so and keep the comparison appropriately general rather than guessing. Do not create numeric scores. Make pros and cons specific and balanced. Keep each field concise and useful. Answer the content in the user's language while keeping the JSON keys exactly as shown.`};
 }
 async function callSmartHub(message, mode = "compare", context = "") {
   const controller = new AbortController();
@@ -1763,13 +1792,42 @@ function escapeHtml(value) {
     }[char];
   });
 }
- function renderResult(title,reply,data={}){
+ function parseComparisonReply(reply){
+ let raw=String(reply||"").trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"");
+ try{const parsed=JSON.parse(raw);if(parsed&&typeof parsed==="object"&&Array.isArray(parsed.options))return parsed;}catch(e){}
+ return null;
+}
+function formatComparisonText(parsed,fallback){
+ if(!parsed)return fallback||"No response generated.";
+ const lines=[];
+ if(parsed.overview)lines.push("OVERVIEW\n"+parsed.overview);
+ (parsed.options||[]).forEach((o,i)=>{
+  lines.push("\n"+(i+1)+". "+(o.name||"Option")+"\n"+(o.summary||""));
+  if(o.pros?.length)lines.push("Advantages: "+o.pros.join("; "));
+  if(o.cons?.length)lines.push("Limitations: "+o.cons.join("; "));
+  if(o.best_for)lines.push("Best for: "+o.best_for);
+  if(o.price_note)lines.push("Price: "+o.price_note);
+ });
+ if(parsed.recommendation)lines.push("\nRECOMMENDATION\n"+[parsed.recommendation.name,parsed.recommendation.reason,parsed.recommendation.tradeoffs].filter(Boolean).join("\n"));
+ if(parsed.verification?.length)lines.push("\nWHAT TO VERIFY\n"+parsed.verification.map(x=>"• "+x).join("\n"));
+ if(parsed.limitations)lines.push("\nLIMITATIONS\n"+parsed.limitations);
+ return lines.join("\n");
+}
+function renderResult(title,reply,data={}){
  const result=document.getElementById("results");
- const safeReply=escapeHtml(reply||"No response generated.");
+ const parsed=parseComparisonReply(reply);
  const sources=Array.isArray(data.sources)?data.sources:[];
- const sourceHtml=sources.length?`<div class="recommend"><strong>Verified sources returned by search</strong>${sources.map(x=>`<p><a href="${escapeAttr(x.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(x.title||x.url)}</a></p>`).join("")}</div>`:`<div class="source-status">No independently verified web sources were returned for this answer. Please verify current prices and specifications with the seller or manufacturer before deciding.</div>`;
- result.innerHTML=`<div class="results-head"><h3>${escapeHtml(title)} · comparison</h3><span class="tag">AI ANALYSIS</span></div><div class="recommend"><strong>✳ SmartHub X Recommendation</strong><div class="result-content">${safeReply.replace(/\n/g,"<br>")}</div></div>${sourceHtml}<p class="note">AI can make mistakes. Check important details against original sources.</p>`;
- currentResult=reply||"";
+ const sourceHtml=sources.length?`<div class="result-sources"><strong>Sources provided with this answer</strong>${sources.map(x=>`<p><a href="${escapeAttr(x.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(x.title||x.url)}</a></p>`).join("")}</div>`:`<div class="source-status"><strong>Source check unavailable</strong><p>Live web search is not connected yet. Current prices, availability, and specifications have not been independently verified. Check the seller or official provider before deciding.</p></div>`;
+ let content="";
+ if(parsed){
+  const cards=parsed.options.map((o,i)=>`<article class="option-card"><div class="option-card-top"><span class="option-index">OPTION 0${i+1}</span><h4>${escapeHtml(o.name||"Option")}</h4></div><p class="option-summary">${escapeHtml(o.summary||"")}</p><div class="option-columns"><div><b class="pros-label">Strengths</b><ul>${(Array.isArray(o.pros)?o.pros:[]).map(x=>`<li>${escapeHtml(x)}</li>`).join("")||"<li>Not specified</li>"}</ul></div><div><b class="cons-label">Trade-offs</b><ul>${(Array.isArray(o.cons)?o.cons:[]).map(x=>`<li>${escapeHtml(x)}</li>`).join("")||"<li>Not specified</li>"}</ul></div></div><div class="option-meta"><b>Best for</b><span>${escapeHtml(o.best_for||"Not specified")}</span></div><div class="option-meta"><b>Price context</b><span>${escapeHtml(o.price_note||"Not verified")}</span></div></article>`).join("");
+  const rec=parsed.recommendation||{};
+  content=`<div class="decision-overview"><span class="decision-kicker">THE BIG PICTURE</span><p>${escapeHtml(parsed.overview||"Review the options below.")}</p></div><div class="options-heading"><h4>Compare your options</h4><span>${parsed.options.length} options reviewed</span></div><div class="option-list">${cards}</div><div class="recommend"><strong>✳ SmartHub X recommendation</strong><h4 class="recommend-name">${escapeHtml(rec.name||"No clear winner")}</h4><p>${escapeHtml(rec.reason||"")}</p>${rec.tradeoffs?`<p class="recommend-tradeoff"><b>Trade-off:</b> ${escapeHtml(rec.tradeoffs)}</p>`:""}</div>${Array.isArray(parsed.verification)&&parsed.verification.length?`<div class="verify-panel"><strong>Before you decide</strong><ul>${parsed.verification.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul></div>`:""}${parsed.limitations?`<p class="note"><b>Limitations:</b> ${escapeHtml(parsed.limitations)}</p>`:""}`;
+ }else{
+  content=`<div class="decision-overview"><span class="decision-kicker">AI ANALYSIS</span><div class="result-content">${escapeHtml(reply||"No response generated.").replace(/\n/g,"<br>")}</div></div>`;
+ }
+ result.innerHTML=`<div class="results-head"><h3>${escapeHtml(title)} · comparison</h3><span class="tag">AI ANALYSIS</span></div>${content}${sourceHtml}<p class="note">AI can make mistakes. Verify important details against original sources.</p>`;
+ currentResult=formatComparisonText(parsed,reply||"");
  document.getElementById("followPanel").hidden=false;
 }
 async function runCompare(){
