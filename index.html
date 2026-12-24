@@ -1727,7 +1727,8 @@ const i18n={
 "Can I use SmartHub for free?":"هل يمكنني استخدام SmartHub مجانًا؟","The planned Free tier will offer limited access. Paid tiers are planned for higher usage and advanced features, with pricing announced before launch.":"ستوفر الخطة المجانية استخدامًا محدودًا، بينما ستقدم الخطط المدفوعة استخدامًا أكبر ومميزات متقدمة. سيتم الإعلان عن الأسعار قبل الإطلاق.",
 "Will SmartHub always be accurate?":"هل ستكون إجابات SmartHub دقيقة دائمًا؟","No AI system can guarantee perfect accuracy. SmartHub is designed to show sources, flag uncertainty, and make verification easier.":"لا يمكن لأي نظام ذكاء اصطناعي ضمان الدقة الكاملة. صُمم SmartHub لعرض المصادر والتنبيه إلى عدم اليقين وتسهيل التحقق.",
 "Ask SmartHub X AI":"اسأل SmartHub X AI","Ask about how this website works, its comparison flow, or the features described above.":"اسأل عن طريقة عمل الموقع أو خطوات المقارنة أو المميزات الموضحة بالأعلى.",
-"Think clearly. Choose confidently.":"فكّر بوضوح. اختر بثقة.","© 2026 SmartHub · Demo experience":"© 2026 SmartHub · نسخة تجريبية"
+"Think clearly. Choose confidently.":"فكّر بوضوح. اختر بثقة.","© 2026 SmartHub · Demo experience":"© 2026 SmartHub · نسخة تجريبية",
+"THE BIG PICTURE":"الصورة الكاملة","Compare your options":"قارن بين الخيارات","options reviewed":"خيارات تمت مراجعتها","Strengths":"نقاط القوة","Trade-offs":"التنازلات","Best for":"الأنسب لـ","Price context":"السياق السعري","SmartHub X recommendation":"توصية SmartHub X","Before you decide":"قبل أن تقرر","Limitations:":"الحدود:","Sources provided with this answer":"المصادر المستخدمة في هذه الإجابة","Source check unavailable":"التحقق من المصادر غير متاح","Live web search is not connected yet. Current prices, availability, and specifications have not been independently verified. Check the seller or official provider before deciding.":"البحث المباشر على الويب غير متصل حاليًا. لم يتم التحقق بشكل مستقل من الأسعار الحالية أو التوفر أو المواصفات. راجع البائع أو الموقع الرسمي قبل اتخاذ القرار.","AI ANALYSIS":"تحليل بالذكاء الاصطناعي","comparison":"مقارنة","OPTION":"الخيار","Not specified":"غير محدد","Not verified":"لم يتم التحقق","No clear winner":"لا يوجد خيار فائز بوضوح","AI temporarily unavailable":"الذكاء الاصطناعي غير متاح مؤقتًا","PLEASE NOTE":"يرجى الملاحظة","SmartHub X message":"رسالة من SmartHub X","No saved comparisons yet.":"لا توجد مقارنات محفوظة حتى الآن.","Open":"فتح","Delete":"حذف","Delete all saved comparisons from this device?":"هل تريد حذف كل المقارنات المحفوظة من هذا الجهاز؟","Generate a comparison first.":"أنشئ مقارنة أولًا.","Comparison copied.":"تم نسخ المقارنة.","Write a follow-up question first.":"اكتب سؤالًا إضافيًا أولًا.","Generate or open a comparison first.":"أنشئ مقارنة أو افتح واحدة أولًا.","Follow-up answer":"إجابة إضافية","Ask a question about SmartHub X":"اسأل عن SmartHub X","SmartHub X AI is preparing an answer...":"يقوم SmartHub X AI بإعداد الإجابة..."
 };
 const originalLanguageNodes=new WeakMap();
 function applyLanguage(lang){
@@ -1741,6 +1742,8 @@ function applyLanguage(lang){
 }
 function toggleLanguage(){applyLanguage(document.documentElement.lang==="ar"?"en":"ar");}
 document.addEventListener("DOMContentLoaded",()=>{let lang="en";try{lang=localStorage.getItem("smarthubx_language")||"en";}catch(e){}applyLanguage(lang);});
+const languageObserver=new MutationObserver(()=>{if(document.documentElement.lang==="ar")applyLanguage("ar");});
+languageObserver.observe(document.body,{childList:true,subtree:true});
 
 const stepData=[
  ["⌘","Start with your real needs","Tell SmartHub what you are trying to decide. Add a budget, must-have features, and anything you want to avoid."],
