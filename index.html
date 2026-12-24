@@ -1550,54 +1550,62 @@ section{
   translate: 0 0 !important;
 }
 
-/* Refined SmartHub X monogram — smooth spiral S + clean orange X */
+/* SmartHub X — refined blue monogram and calm luminous wordmark */
 .brand{
   display:inline-flex!important;
   align-items:center;
-  gap:10px!important;
+  gap:11px!important;
   min-width:0;
   white-space:nowrap;
-  font-size:1.18rem;
-  font-weight:850;
-  letter-spacing:-.65px;
+  font-size:1.2rem;
+  font-weight:820;
+  letter-spacing:-.7px;
 }
 .brand-mark{
   display:grid;
   place-items:center;
-  flex:0 0 62px;
-  width:62px;
-  height:42px;
+  flex:0 0 52px;
+  width:52px;
+  height:46px;
   overflow:visible;
-  filter:drop-shadow(0 0 4px #4ce0d222);
+  filter:drop-shadow(0 0 5px #4aaeff24);
 }
 .brand-mark svg{display:block;width:100%;height:100%;overflow:visible}
 .brand-mark path{
   fill:none;
-  stroke-width:4.5;
+  stroke:url(#brandBlue);
+  stroke-width:4.2;
   stroke-linecap:round;
   stroke-linejoin:round;
 }
-.brand-mark .mark-teal{
-  stroke:#4ce0d2;
-  filter:drop-shadow(0 0 2px #4ce0d255);
+.brand-mark .mark-frame{
+  stroke:#4aaeff;
+  stroke-width:1.5;
+  opacity:.48;
 }
-.brand-mark .mark-orange{
-  stroke:#ff9b52;
-  stroke-width:4.2;
-  filter:drop-shadow(0 0 2px #ff9b5244);
+.brand-mark .mark-main{
+  filter:drop-shadow(0 0 3px #55baff66);
 }
-.brand-wordmark{color:#eef9f8;line-height:1}
-.brand-wordmark b{color:#ff9b52;font-weight:900}
+.brand-wordmark{
+  color:#f1f8ff;
+  line-height:1;
+  letter-spacing:-.75px;
+}
+.brand-wordmark b{
+  color:#58baff;
+  font-weight:900;
+  text-shadow:0 0 10px #4aaeff35;
+}
 footer .brand{width:max-content}
 @media(max-width:600px){
-  .brand{gap:8px!important;font-size:1.08rem}
-  .brand-mark{flex-basis:56px;width:56px;height:38px}
+  .brand{gap:9px!important;font-size:1.08rem}
+  .brand-mark{flex-basis:46px;width:46px;height:42px}
 }
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
- <a class="brand" href="#home" aria-label="SmartHub X home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 78 48" role="img" focusable="false"><path class="mark-teal" d="M40 8C34 4 25 3 17 7C8 11 6 19 11 25C15 29 22 30 30 32C39 34 43 39 39 44C35 50 23 50 14 46C11 44 9 42 7 39"/><path class="mark-orange" d="M57 10L74 38M74 10L57 38"/></svg></span><span class="brand-wordmark">SmartHub <b>X</b></span></a>
+ <a class="brand" href="#home" aria-label="SmartHub X home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 52" role="img" focusable="false"><defs><linearGradient id="brandBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#76d8ff"/><stop offset="1" stop-color="#398eea"/></linearGradient></defs><path class="mark-frame" d="M32 3.5 56 17.2v17.6L32 48.5 8 34.8V17.2Z"/><path class="mark-main" d="M42.5 15.2c-3.3-3-7.5-4.4-12.4-4.1-7.1.4-11.5 4.2-11.5 9.1 0 5.2 5.2 7.2 12.2 8.5 7.1 1.3 11.8 3.3 11.8 8.1 0 5.2-5 8.5-12.1 8.5-5.3 0-9.8-1.8-13.1-5.1"/><path class="mark-main" d="m37.5 17.5 13 17m0-17-13 17"/></svg></span><span class="brand-wordmark">SmartHub <b>X</b></span></a>
  <nav><a href="#home">Home</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#compare">Compare</a><a href="#pricing">Plans</a><a href="#faq">FAQ</a></nav>
  <div class="nav-actions"><a class="btn outline" href="#pricing">View plans</a><a class="btn primary" href="#compare">Try Smart Compare</a></div><button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="const nav=this.closest('.nav');const open=nav.classList.toggle('menu-open');this.setAttribute('aria-expanded',String(open));this.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');this.textContent=open?'×':'☰'">☰</button>
 </div></header>
@@ -1695,7 +1703,7 @@ footer .brand{width:max-content}
  <div class="faq-ai"><h3>Ask SmartHub X AI</h3><p>Ask about how this website works, its comparison flow, or the features described above.</p><div class="follow-row"><input id="faqQuestion" placeholder="Ask a question about SmartHub X"><button class="btn primary" type="button" onclick="askWebsiteAI()">Ask AI</button></div><div id="faqAnswer" class="recommend" hidden aria-live="polite"></div></div>
 </div></div></section>
 </main>
-<footer><div class="wrap foot"><a class="brand" href="#home" aria-label="SmartHub X home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 78 48" role="img" focusable="false"><path class="mark-teal" d="M40 8C34 4 25 3 17 7C8 11 6 19 11 25C15 29 22 30 30 32C39 34 43 39 39 44C35 50 23 50 14 46C11 44 9 42 7 39"/><path class="mark-orange" d="M57 10L74 38M74 10L57 38"/></svg></span><span class="brand-wordmark">SmartHub <b>X</b></span></a><span>Think clearly. Choose confidently.</span><span>© 2026 SmartHub · Demo experience</span></div></footer>
+<footer><div class="wrap foot"><a class="brand" href="#home" aria-label="SmartHub X home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 52" role="img" focusable="false"><defs><linearGradient id="brandBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#76d8ff"/><stop offset="1" stop-color="#398eea"/></linearGradient></defs><path class="mark-frame" d="M32 3.5 56 17.2v17.6L32 48.5 8 34.8V17.2Z"/><path class="mark-main" d="M42.5 15.2c-3.3-3-7.5-4.4-12.4-4.1-7.1.4-11.5 4.2-11.5 9.1 0 5.2 5.2 7.2 12.2 8.5 7.1 1.3 11.8 3.3 11.8 8.1 0 5.2-5 8.5-12.1 8.5-5.3 0-9.8-1.8-13.1-5.1"/><path class="mark-main" d="m37.5 17.5 13 17m0-17-13 17"/></svg></span><span class="brand-wordmark">SmartHub <b>X</b></span></a><span>Think clearly. Choose confidently.</span><span>© 2026 SmartHub · Demo experience</span></div></footer>
 <div class="toast" id="toast"></div>
 <script>
 const stepData=[
