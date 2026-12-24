@@ -1532,6 +1532,24 @@ section{
 .brand{gap:0}
 @media(max-width:600px){.shx-logo{font-size:1.85rem;letter-spacing:-2.5px}}
 
+
+
+/* Keep all icons in the sections below the hero completely still */
+.icon,
+.step-icon,
+.card .icon,
+.step .step-icon {
+  animation: none !important;
+  transform: none !important;
+  translate: 0 0 !important;
+}
+.card:hover .icon,
+.step.active .icon,
+.step.active .step-icon {
+  transform: none !important;
+  translate: 0 0 !important;
+}
+
 </style>
 </head>
 <body>
