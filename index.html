@@ -1550,22 +1550,11 @@ section{
   translate: 0 0 !important;
 }
 
-/* SmartHub X — premium flowing lettermark */
-.brand{display:inline-flex!important;align-items:center;gap:10px!important;min-width:0;white-space:nowrap;font-size:1.2rem;font-weight:820;letter-spacing:-.75px}
-.brand-mark{display:grid;place-items:center;flex:0 0 48px;width:48px;height:46px;overflow:visible;filter:drop-shadow(0 0 5px #4aaeff28)}
-.brand-mark svg{display:block;width:100%;height:100%;overflow:visible}
-.brand-mark path{fill:none;stroke:#55baff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.brand-mark .mark-main{filter:drop-shadow(0 0 3px #55baff66)}
-.brand-mark .mark-x{stroke:#78caff;stroke-width:4;filter:drop-shadow(0 0 3px #55baff70)}
-.brand-wordmark{color:#f1f8ff;line-height:1;letter-spacing:-.8px}
-.brand-wordmark b{color:#58baff;font-weight:900;text-shadow:0 0 11px #4aaeff42}
-footer .brand{width:max-content}
-@media(max-width:600px){.brand{gap:9px!important;font-size:1.08rem}.brand-mark{flex-basis:43px;width:43px;height:42px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
- <a class="brand" href="#home" aria-label="SmartHub X home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 58 52" role="img" focusable="false"><path class="mark-main" d="M42 11.5c-4.2-4-9.4-5.8-15.5-5.2C16.8 7.2 10.5 13 10.5 20c0 7.1 6.8 9.5 16.5 11.2 9.1 1.7 14.5 4.1 14.5 10.1 0 7.1-7 11.1-16.1 10.5-6.2-.4-11.5-2.8-15.3-6.7"/><path class="mark-x" d="m39 29 13 16m0-16L39 45"/></svg></span><span class="brand-wordmark">SmartHub <b>X</b></span></a>
+ <a class="brand" href="#home"><span class="logo">S</span> SmartHub<span class="brand-x"> X</span></a>
  <nav><a href="#home">Home</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#compare">Compare</a><a href="#pricing">Plans</a><a href="#faq">FAQ</a></nav>
  <div class="nav-actions"><a class="btn outline" href="#pricing">View plans</a><a class="btn primary" href="#compare">Try Smart Compare</a></div><button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="const nav=this.closest('.nav');const open=nav.classList.toggle('menu-open');this.setAttribute('aria-expanded',String(open));this.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');this.textContent=open?'×':'☰'">☰</button>
 </div></header>
@@ -1663,7 +1652,7 @@ footer .brand{width:max-content}
  <div class="faq-ai"><h3>Ask SmartHub X AI</h3><p>Ask about how this website works, its comparison flow, or the features described above.</p><div class="follow-row"><input id="faqQuestion" placeholder="Ask a question about SmartHub X"><button class="btn primary" type="button" onclick="askWebsiteAI()">Ask AI</button></div><div id="faqAnswer" class="recommend" hidden aria-live="polite"></div></div>
 </div></div></section>
 </main>
-<footer><div class="wrap foot"><a class="brand" href="#home" aria-label="SmartHub X home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 58 52" role="img" focusable="false"><path class="mark-main" d="M42 11.5c-4.2-4-9.4-5.8-15.5-5.2C16.8 7.2 10.5 13 10.5 20c0 7.1 6.8 9.5 16.5 11.2 9.1 1.7 14.5 4.1 14.5 10.1 0 7.1-7 11.1-16.1 10.5-6.2-.4-11.5-2.8-15.3-6.7"/><path class="mark-x" d="m39 29 13 16m0-16L39 45"/></svg></span><span class="brand-wordmark">SmartHub <b>X</b></span></a><span>Think clearly. Choose confidently.</span><span>© 2026 SmartHub · Demo experience</span></div></footer>
+<footer><div class="wrap foot"><a class="brand" href="#home"><span class="logo">S</span> SmartHub<span class="brand-x"> X</span></a><span>Think clearly. Choose confidently.</span><span>© 2026 SmartHub · Demo experience</span></div></footer>
 <div class="toast" id="toast"></div>
 <script>
 const stepData=[
