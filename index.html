@@ -1554,7 +1554,7 @@ section{
 </head>
 <body>
 <header><div class="wrap nav">
- <a class="brand" href="#home" aria-label="SmartHub X home"><span class="shx-logo">SHx</span></a>
+ <a class="brand" href="#home" aria-label="SmartHub X home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 48" role="img" focusable="false"><path class="mark-teal" d="M20 8H12C7 8 5 11 5 15s3 7 8 8l7 2c5 1 7 4 7 8s-3 7-8 7H7"/><path class="mark-teal" d="M27 8V40M27 24H43M43 8V40"/><path class="mark-orange" d="M47 10L62 38M62 10L47 38"/></svg></span><span class="brand-wordmark">SmartHub <b>X</b></span></a>
  <nav><a href="#home">Home</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#compare">Compare</a><a href="#pricing">Plans</a><a href="#faq">FAQ</a></nav>
  <div class="nav-actions"><a class="btn outline" href="#pricing">View plans</a><a class="btn primary" href="#compare">Try Smart Compare</a></div><button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="const nav=this.closest('.nav');const open=nav.classList.toggle('menu-open');this.setAttribute('aria-expanded',String(open));this.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');this.textContent=open?'×':'☰'">☰</button>
 </div></header>
@@ -1652,7 +1652,7 @@ section{
  <div class="faq-ai"><h3>Ask SmartHub X AI</h3><p>Ask about how this website works, its comparison flow, or the features described above.</p><div class="follow-row"><input id="faqQuestion" placeholder="Ask a question about SmartHub X"><button class="btn primary" type="button" onclick="askWebsiteAI()">Ask AI</button></div><div id="faqAnswer" class="recommend" hidden aria-live="polite"></div></div>
 </div></div></section>
 </main>
-<footer><div class="wrap foot"><a class="brand" href="#home" aria-label="SmartHub X home"><span class="shx-logo">SHx</span></a><span>Think clearly. Choose confidently.</span><span>© 2026 SmartHub · Demo experience</span></div></footer>
+<footer><div class="wrap foot"><a class="brand" href="#home" aria-label="SmartHub X home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 48" role="img" focusable="false"><path class="mark-teal" d="M20 8H12C7 8 5 11 5 15s3 7 8 8l7 2c5 1 7 4 7 8s-3 7-8 7H7"/><path class="mark-teal" d="M27 8V40M27 24H43M43 8V40"/><path class="mark-orange" d="M47 10L62 38M62 10L47 38"/></svg></span><span class="brand-wordmark">SmartHub <b>X</b></span></a><span>Think clearly. Choose confidently.</span><span>© 2026 SmartHub · Demo experience</span></div></footer>
 <div class="toast" id="toast"></div>
 <script>
 const stepData=[
@@ -1789,7 +1789,52 @@ function openHistory(id){const item=historyItems.find(x=>x.id===id);if(!item)ret
 function deleteHistory(id){historyItems=historyItems.filter(x=>x.id!==id);localStorage.setItem("smarthubx_history",JSON.stringify(historyItems));renderHistory();}
 function clearHistory(){if(!confirm("Delete all saved comparisons from this device?"))return;historyItems=[];localStorage.removeItem("smarthubx_history");renderHistory();}
 async function copyResult(){if(!currentResult){showToast("Generate a comparison first.");return;}try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(currentResult);else{const t=document.createElement("textarea");t.value=currentResult;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();}showToast("Comparison copied.");}catch(e){showToast("Copy was not available in this browser.");}}
-function exportPDF(){if(!currentResult){showToast("Generate a comparison first.");return;}const w=window.open("","_blank");if(!w){showToast("Allow pop-ups to export the report.");return;}w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>SmartHub X Comparison Report</title><style>body{font:16px/1.7 Arial,sans-serif;max-width:850px;margin:40px auto;padding:0 24px;color:#172a30}h1{color:#087e83}pre{white-space:pre-wrap;font:inherit}</style></head><body><h1>SmartHub X</h1><h2>Comparison report</h2><p>Generated ${new Date().toLocaleString()}</p><pre>${escapeHtml(currentResult)}</pre><p>Verify current prices and specifications with original sources.</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();}
+function exportPDF(){if(!currentResult){showToast("Generate a comparison first.");return;}const w=window.open("","_blank");if(!w){showToast("Allow pop-ups to export the report.");return;}w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>SmartHub X Comparison Report</title><style>body{font:16px/1.7 Arial,sans-serif;max-width:850px;margin:40px auto;padding:0 24px;color:#172a30}h1{color:#087e83}pre{white-space:pre-wrap;font:inherit}
+/* Connected SHx brand identity — header and footer */
+.brand{
+  display:inline-flex!important;
+  align-items:center;
+  gap:11px!important;
+  min-width:0;
+  white-space:nowrap;
+  font-size:1.18rem;
+  font-weight:850;
+  letter-spacing:-.65px;
+}
+.brand-mark{
+  display:grid;
+  place-items:center;
+  flex:0 0 48px;
+  width:48px;
+  height:42px;
+  overflow:visible;
+  filter:drop-shadow(0 0 5px #4ce0d244);
+}
+.brand-mark svg{display:block;width:100%;height:100%;overflow:visible}
+.brand-mark path{
+  fill:none;
+  stroke-width:3.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.brand-mark .mark-teal{
+  stroke:#4ce0d2;
+  filter:drop-shadow(0 0 3px #4ce0d288);
+}
+.brand-mark .mark-orange{
+  stroke:#ff9b52;
+  stroke-width:3.8;
+  filter:drop-shadow(0 0 3px #ff9b5277);
+}
+.brand-wordmark{color:#eef9f8;line-height:1}
+.brand-wordmark b{color:#ff9b52;font-weight:900}
+footer .brand{width:max-content}
+@media(max-width:600px){
+  .brand{gap:8px!important;font-size:1.08rem}
+  .brand-mark{flex-basis:43px;width:43px;height:38px}
+}
+
+</style></head><body><h1>SmartHub X</h1><h2>Comparison report</h2><p>Generated ${new Date().toLocaleString()}</p><pre>${escapeHtml(currentResult)}</pre><p>Verify current prices and specifications with original sources.</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();}
 function useSuggestion(q){document.getElementById("followInput").value=q;sendFollowUp();}
 async function sendFollowUp(){const input=document.getElementById("followInput"),q=input.value.trim();if(!q){showToast("Write a follow-up question first.");return;}if(!currentComparison){showToast("Generate or open a comparison first.");return;}input.disabled=true;try{const data=await callSmartHub(q,"followup",currentComparison+"\n\nPrevious AI response:\n"+currentResult);const followText="Follow-up: "+q+"\n\n"+(data.reply||"");currentResult+="\n\n"+followText;const block=document.createElement("div");block.className="recommend";block.innerHTML=`<strong>↳ Follow-up answer</strong><div class="result-content">${escapeHtml(data.reply||"").replace(/\n/g,"<br>")}</div>`;document.getElementById("results").appendChild(block);input.value="";}catch(error){showAIError(error);}finally{input.disabled=false;}}
 function escapeAttr(s){return escapeHtml(String(s||"")).replace(/`/g,"&#96;");}
