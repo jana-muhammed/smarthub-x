@@ -2658,6 +2658,100 @@ html[dir="rtl"] .popular{right:auto;left:18px}
   }
 }
 </style>
+
+<style id="smarthubx-compare-responsive-v2">
+/* SmartHub X Compare — device-specific layout */
+#compare{overflow-x:clip}
+#compare .compare-shell{width:100%;min-width:0}
+#compare .compare-grid{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);gap:18px;align-items:stretch}
+#compare .form-panel,#compare .results{min-width:0;width:100%;height:100%;box-sizing:border-box}
+#compare .results{overflow:hidden}
+#compare .option-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+#compare .option-card{display:flex;flex-direction:column;min-width:0;height:100%;padding:15px;overflow-wrap:anywhere}
+#compare .option-card-top{min-width:0}
+#compare .option-card-top h4{overflow-wrap:anywhere;word-break:normal}
+#compare .option-summary{overflow-wrap:anywhere}
+#compare .option-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#compare .option-columns>div{min-width:0}
+#compare .option-meta{grid-template-columns:minmax(82px,.7fr) minmax(0,1.3fr)}
+#compare .recommend,#compare .verify-panel,#compare .result-sources,#compare .source-status{min-width:0;overflow-wrap:anywhere}
+#compare .workspace-tools{min-width:0}
+#compare .tool-actions{display:flex;flex-wrap:wrap}
+#compare .tool-actions .btn{min-width:0}
+@media (min-width:1101px){
+  #compare .compare-shell{padding:clamp(24px,3vw,38px)}
+  #compare .compare-grid{grid-template-columns:minmax(300px,.78fr) minmax(0,1.22fr);gap:20px}
+  #compare .option-list{gap:14px}
+  #compare .option-card{padding:17px}
+}
+@media (min-width:700px) and (max-width:1100px){
+  #compare .compare-shell{padding:22px}
+  #compare .compare-grid{grid-template-columns:minmax(245px,.86fr) minmax(0,1.14fr);gap:13px}
+  #compare .form-panel,#compare .results{padding:16px}
+  #compare .option-list{gap:10px}
+  #compare .option-card{padding:12px}
+  #compare .option-columns{grid-template-columns:1fr;gap:7px}
+  #compare .option-meta{grid-template-columns:1fr;gap:2px}
+}
+@media (min-width:601px) and (max-width:699px){
+  #compare .compare-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  #compare .form-panel,#compare .results{padding:16px}
+  #compare .option-list{gap:10px}
+  #compare .option-card{padding:12px}
+}
+@media (max-width:600px){
+  #compare .wrap{width:calc(100% - 22px)!important;max-width:100%!important}
+  #compare .compare-shell{padding:12px!important;border-radius:18px}
+  #compare .compare-top{align-items:flex-start;gap:8px;margin-bottom:14px}
+  #compare .compare-top h2{font-size:1.3rem!important;line-height:1.25}
+  #compare .compare-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  #compare .form-panel,#compare .results{width:100%!important;min-width:0!important;padding:13px!important;border-radius:14px}
+  #compare .field{margin-bottom:10px!important}
+  #compare .field label{font-size:.76rem!important;line-height:1.35}
+  #compare .field input,#compare .field select{min-height:42px!important;padding:9px 10px!important;font-size:.82rem!important}
+  #compare .field small{font-size:.67rem!important;line-height:1.4}
+  #compare #compareButton{min-height:43px;font-size:.82rem!important}
+  #compare .form-panel>.note{font-size:.66rem!important;line-height:1.4}
+  #compare .results-head{flex-direction:row!important;align-items:center!important;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  #compare .results-head h3{font-size:.95rem!important;line-height:1.3}
+  #compare .tag{font-size:.57rem!important}
+  #compare .decision-overview{padding:12px;margin-bottom:13px}
+  #compare .decision-overview p{font-size:.8rem!important;line-height:1.45}
+  #compare .options-heading{flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:6px}
+  #compare .options-heading h4{font-size:.9rem}
+  #compare .options-heading span{font-size:.63rem}
+  /* Keep the compared choices side by side, even on phones */
+  #compare .option-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:stretch}
+  #compare .option-card{padding:10px 8px!important;border-radius:12px;min-width:0}
+  #compare .option-index{font-size:.55rem;letter-spacing:.7px}
+  #compare .option-card-top h4{font-size:.78rem!important;line-height:1.3;margin-top:4px}
+  #compare .option-summary{font-size:.68rem!important;line-height:1.4;margin:7px 0 9px}
+  #compare .option-columns{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
+  #compare .option-columns>div{padding:7px!important;border-radius:8px}
+  #compare .option-columns b{font-size:.65rem!important}
+  #compare .option-columns ul{font-size:.65rem!important;line-height:1.35;padding-left:14px;margin-top:4px}
+  #compare .option-columns li{margin:3px 0}
+  #compare .option-meta{grid-template-columns:minmax(0,1fr)!important;gap:2px;padding-top:7px;margin-top:7px;font-size:.65rem!important;line-height:1.35}
+  #compare .option-meta b{font-size:.61rem!important}
+  #compare .option-meta span{overflow-wrap:anywhere}
+  #compare .recommend,#compare .verify-panel,#compare .result-sources,#compare .source-status{padding:11px!important;margin-top:11px}
+  #compare .recommend p,#compare .verify-panel li,#compare .source-status p,#compare .result-sources p,#compare .note{font-size:.69rem!important;line-height:1.45}
+  #compare .workspace-tools{gap:10px}
+  #compare .tool-actions{gap:7px}
+  #compare .tool-actions .btn{flex:1 1 calc(50% - 7px);font-size:.72rem!important;padding:9px 7px!important}
+  #compare .follow-row{gap:8px}
+}
+@media (max-width:360px){
+  #compare .wrap{width:calc(100% - 16px)!important}
+  #compare .compare-shell{padding:9px!important}
+  #compare .option-list{gap:6px!important}
+  #compare .option-card{padding:8px 6px!important}
+  #compare .option-card-top h4{font-size:.72rem!important}
+  #compare .option-summary,#compare .option-columns ul{font-size:.62rem!important}
+}
+html[dir="rtl"] #compare .option-columns ul{padding-left:0;padding-right:17px}
+</style>
+
 </head>
 <body>
 <header><div class="wrap nav">
