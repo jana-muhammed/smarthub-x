@@ -3387,7 +3387,54 @@ function exportPDF(){if(!currentResult){showToast("Generate a comparison first."
   #compare .option-columns>div{padding:7px !important}
 }
 
-</style></head><body><h1>SmartHub X</h1><h2>Comparison report</h2><p>Generated ${new Date().toLocaleString()}</p><pre>${escapeHtml(currentResult)}</pre><p>Verify current prices and specifications with original sources.</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();}
+</style>
+<style id="mobile-option-swipe-final">
+@media screen and (max-width:540px){
+  #compare .results .option-list{
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:nowrap !important;
+    gap:10px !important;
+    width:100% !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    padding:2px 1px 12px !important;
+    scroll-snap-type:x mandatory !important;
+    -webkit-overflow-scrolling:touch !important;
+    scrollbar-width:thin !important;
+  }
+  #compare .results .option-card{
+    display:flex !important;
+    flex:0 0 86% !important;
+    width:86% !important;
+    min-width:0 !important;
+    max-width:86% !important;
+    height:auto !important;
+    max-height:none !important;
+    margin:0 !important;
+    overflow:visible !important;
+    scroll-snap-align:start !important;
+    padding:12px !important;
+  }
+  #compare .results .option-summary,
+  #compare .results .option-columns,
+  #compare .results .option-meta{
+    display:block !important;
+    overflow:visible !important;
+    white-space:normal !important;
+    -webkit-line-clamp:unset !important;
+  }
+  #compare .results .option-columns{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px !important;
+  }
+  #compare .results .option-columns>div{min-width:0 !important;overflow:visible !important}
+  #compare .results .option-columns li,
+  #compare .results .option-meta span{overflow-wrap:anywhere !important}
+}
+</style>
+</head><body><h1>SmartHub X</h1><h2>Comparison report</h2><p>Generated ${new Date().toLocaleString()}</p><pre>${escapeHtml(currentResult)}</pre><p>Verify current prices and specifications with original sources.</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();}
 function useSuggestion(q){document.getElementById("followInput").value=q;sendFollowUp();}
 async function sendFollowUp(){const input=document.getElementById("followInput"),q=input.value.trim();if(!q){showToast("Write a follow-up question first.");return;}if(!currentComparison){showToast("Generate or open a comparison first.");return;}input.disabled=true;try{const data=await callSmartHub(q,"followup",currentComparison+"\n\nPrevious AI response:\n"+currentResult);const followText="Follow-up: "+q+"\n\n"+(data.reply||"");currentResult+="\n\n"+followText;const block=document.createElement("div");block.className="recommend";block.innerHTML=`<strong>↳ Follow-up answer</strong><div class="result-content">${escapeHtml(data.reply||"").replace(/\n/g,"<br>")}</div>`;document.getElementById("results").appendChild(block);input.value="";}catch(error){showAIError(error);}finally{input.disabled=false;}}
 function escapeAttr(s){return escapeHtml(String(s||"")).replace(/`/g,"&#96;");}
