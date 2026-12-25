@@ -2752,6 +2752,156 @@ html[dir="rtl"] .popular{right:auto;left:18px}
 html[dir="rtl"] #compare .option-columns ul{padding-left:0;padding-right:17px}
 </style>
 
+
+<style id="smarthubx-compare-complete-redesign">
+/* A new comparison workspace: criteria first, full-width intelligence second */
+#compare.compare-redesign{position:relative;overflow:clip}
+#compare.compare-redesign .compare-shell{position:relative;display:grid;gap:0;padding:clamp(16px,2.6vw,30px);border:1px solid rgba(76,224,210,.2);border-radius:25px;background:linear-gradient(145deg,rgba(12,43,53,.97),rgba(5,23,32,.98));box-shadow:0 24px 80px rgba(0,0,0,.28)}
+#compare .compare-workspace-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:2px 2px 20px;border-bottom:1px solid rgba(130,210,207,.13)}
+#compare .workspace-brand{display:flex;align-items:center;gap:13px;min-width:0}
+#compare .workspace-mark{display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border:1px solid rgba(76,224,210,.35);border-radius:15px;background:linear-gradient(145deg,#104a50,#0a2934);color:var(--cyan);font-size:1.45rem;box-shadow:0 0 24px rgba(76,224,210,.1)}
+#compare .compare-workspace-head .live{font-size:.65rem;letter-spacing:1.7px}
+#compare .compare-workspace-head h2{margin:3px 0 0;font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.2}
+#compare .workspace-rail{display:flex;align-items:center;gap:12px;padding:17px 2px 20px}
+#compare .rail-step{display:flex;align-items:center;gap:7px;white-space:nowrap;color:#769398;font-size:.62rem;letter-spacing:1px;font-weight:800}
+#compare .rail-step i{display:grid;place-items:center;width:25px;height:25px;border:1px solid #31545a;border-radius:50%;font-style:normal;font-size:.65rem}
+#compare .rail-step.active{color:var(--cyan)}
+#compare .rail-step.active i{border-color:var(--cyan);background:#0e4148;box-shadow:0 0 15px #4ce0d21f}
+#compare .rail-line{height:1px;max-width:90px;flex:1;background:linear-gradient(90deg,#2a7778,#24434b)}
+#compare .form-panel{padding:clamp(17px,2.3vw,25px);border:1px solid rgba(76,224,210,.17);border-radius:19px;background:linear-gradient(135deg,rgba(14,53,64,.82),rgba(8,34,44,.9));min-width:0}
+#compare .form-panel-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}
+#compare .panel-kicker{display:block;color:var(--cyan);font-size:.64rem;font-weight:900;letter-spacing:1.5px}
+#compare .form-panel-head h3,#compare .results-zone-head h3{margin:4px 0 2px;font-size:1.13rem;line-height:1.3}
+#compare .form-panel-head p{margin:0;color:var(--muted);font-size:.78rem}
+#compare .panel-symbol{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#0a2b35;color:var(--cyan);font-size:1.7rem}
+#compare .compare-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 16px;align-items:start}
+#compare .compare-fields .field{min-width:0;margin:0}
+#compare .compare-fields .field-wide{grid-column:span 2}
+#compare .compare-fields .field label{display:block;margin-bottom:7px;font-size:.78rem;font-weight:700;color:#d9ebea}
+#compare .compare-fields .field input,#compare .compare-fields .field select{width:100%;min-width:0;min-height:45px;padding:10px 12px;border:1px solid rgba(123,190,190,.22);border-radius:11px;background:#071f29;color:var(--text);font-size:.83rem;outline:none;transition:border-color .2s,box-shadow .2s}
+#compare .compare-fields .field input:focus,#compare .compare-fields .field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(76,224,210,.1)}
+#compare .compare-fields .field small{font-size:.68rem!important;line-height:1.4}
+#compare .form-submit-row{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(130,210,207,.12)}
+#compare .form-submit-row .note{max-width:520px;margin:0;font-size:.7rem;line-height:1.45}
+#compare .form-submit-row #compareButton{min-width:210px;min-height:46px;padding:11px 18px;border-radius:12px;font-size:.84rem}
+#compare .results-zone{margin-top:24px;padding:clamp(15px,2vw,23px);border:1px solid rgba(76,224,210,.15);border-radius:19px;background:rgba(4,22,30,.58);min-width:0}
+#compare .results-zone-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+#compare .results-zone-head h3{font-size:1.2rem}
+#compare .results-live{display:flex;align-items:center;gap:7px;color:#9bb8b8;font-size:.61rem;letter-spacing:1px;font-weight:800}
+#compare .results-live i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+#compare .results{padding:0;border:0;background:transparent;min-width:0}
+#compare .results>.results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px;padding:0 0 12px;border-bottom:1px solid rgba(130,210,207,.12)}
+#compare .results>.results-head h3{font-size:.92rem}
+#compare .results-empty{display:grid;grid-template-columns:160px minmax(0,1fr);align-items:center;gap:24px;min-height:190px;padding:22px;border:1px dashed rgba(76,224,210,.23);border-radius:15px;background:linear-gradient(110deg,rgba(13,48,57,.55),rgba(8,29,38,.25))}
+#compare .empty-graphic{position:relative;display:grid;place-items:center;width:130px;height:130px;margin:auto;border:1px solid rgba(76,224,210,.22);border-radius:50%;background:radial-gradient(circle,rgba(76,224,210,.11),transparent 68%)}
+#compare .empty-graphic span{color:var(--cyan);font-size:2.8rem;text-shadow:0 0 25px rgba(76,224,210,.45)}
+#compare .empty-graphic i{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--orange);box-shadow:0 0 13px rgba(255,155,82,.55)}
+#compare .empty-graphic i:nth-child(2){top:13px;right:20px}
+#compare .empty-graphic i:nth-child(3){bottom:19px;left:12px;background:var(--cyan)}
+#compare .empty-graphic i:nth-child(4){bottom:8px;right:36px;background:#48a9dc}
+#compare .results-empty .placeholder{padding:0;text-align:left}
+#compare .results-empty .placeholder b{font-size:1rem}
+#compare .results-empty .placeholder p{max-width:440px;margin:7px 0 0;color:var(--muted);font-size:.83rem}
+#compare .results .decision-overview{border-radius:13px}
+#compare .results .option-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+#compare .results .option-card{min-width:0;height:100%;padding:clamp(12px,1.5vw,19px);border:1px solid rgba(76,224,210,.19);border-radius:15px;background:linear-gradient(150deg,#103943,#081f29);box-shadow:0 12px 28px rgba(0,0,0,.13)}
+#compare .results .option-card:nth-child(2n){border-color:rgba(255,155,82,.22)}
+#compare .results .option-card-top{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+#compare .results .option-card-top h4{font-size:1rem;line-height:1.3;overflow-wrap:anywhere}
+#compare .results .option-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#compare .results .option-columns>div{min-width:0;padding:10px;border-radius:10px;background:rgba(3,22,29,.62)}
+#compare .results .option-columns ul{padding-left:17px;font-size:.77rem;line-height:1.45}
+#compare .results .option-meta{grid-template-columns:minmax(78px,.7fr) minmax(0,1.3fr)}
+#compare .results .recommend{margin-top:16px;border:1px solid rgba(76,224,210,.25);border-radius:14px;background:linear-gradient(110deg,rgba(10,67,68,.7),rgba(9,36,44,.85));padding:17px}
+#compare .workspace-tools{display:grid;gap:12px;margin-top:15px}
+#compare .tool-actions{display:flex;flex-wrap:wrap;gap:8px}
+#compare .tool-actions .btn{border-radius:10px}
+@media(min-width:1101px){
+ #compare .compare-shell{padding:30px}
+ #compare .compare-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px 20px}
+ #compare .results .option-list{gap:16px}
+}
+@media(min-width:700px) and (max-width:1100px){
+ #compare .compare-shell{padding:20px}
+ #compare .compare-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ #compare .compare-fields .field-wide{grid-column:span 2}
+ #compare .results .option-card{padding:13px}
+ #compare .results .option-columns{grid-template-columns:1fr;gap:7px}
+ #compare .results .option-meta{grid-template-columns:1fr;gap:2px}
+}
+@media(min-width:601px) and (max-width:699px){
+ #compare .compare-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #compare .compare-fields .field-wide{grid-column:span 2}
+}
+@media(max-width:600px){
+ #compare .wrap{width:calc(100% - 22px)!important;max-width:100%!important}
+ #compare .compare-shell{padding:11px!important;border-radius:19px;gap:0}
+ #compare .compare-workspace-head{align-items:flex-start;padding-bottom:14px}
+ #compare .workspace-mark{width:38px;height:38px;flex-basis:38px;border-radius:12px;font-size:1.2rem}
+ #compare .compare-workspace-head .live{font-size:.53rem;letter-spacing:1px}
+ #compare .compare-workspace-head h2{font-size:1.05rem}
+ #compare .compare-workspace-head>.tag{font-size:.49rem;white-space:normal;text-align:center}
+ #compare .workspace-rail{gap:6px;padding:13px 1px 15px}
+ #compare .rail-step{gap:4px;font-size:.49rem;letter-spacing:.4px}
+ #compare .rail-step i{width:21px;height:21px;font-size:.57rem}
+ #compare .form-panel{padding:13px!important;border-radius:14px}
+ #compare .form-panel-head{margin-bottom:14px}
+ #compare .form-panel-head h3{font-size:1rem}
+ #compare .form-panel-head p{font-size:.68rem;line-height:1.4}
+ #compare .panel-symbol{width:34px;height:34px;font-size:1.35rem}
+ #compare .compare-fields{grid-template-columns:minmax(0,1fr);gap:10px}
+ #compare .compare-fields .field-wide{grid-column:auto}
+ #compare .compare-fields .field label{font-size:.72rem}
+ #compare .compare-fields .field input,#compare .compare-fields .field select{min-height:40px;padding:8px 9px;font-size:.76rem}
+ #compare .compare-fields .field small{font-size:.62rem!important}
+ #compare .form-submit-row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px;padding-top:12px}
+ #compare .form-submit-row .note{font-size:.62rem}
+ #compare .form-submit-row #compareButton{width:100%;min-width:0;min-height:43px;font-size:.78rem}
+ #compare .results-zone{margin-top:14px;padding:12px;border-radius:14px}
+ #compare .results-zone-head{margin-bottom:11px}
+ #compare .results-zone-head h3{font-size:1.02rem}
+ #compare .results-live{font-size:.48rem;letter-spacing:.4px}
+ #compare .results-empty{grid-template-columns:76px minmax(0,1fr);gap:10px;min-height:125px;padding:12px}
+ #compare .empty-graphic{width:68px;height:68px}
+ #compare .empty-graphic span{font-size:1.8rem}
+ #compare .empty-graphic i{width:6px;height:6px}
+ #compare .results-empty .placeholder{text-align:start}
+ #compare .results-empty .placeholder b{font-size:.75rem}
+ #compare .results-empty .placeholder p{font-size:.65rem;line-height:1.4}
+ #compare .results .option-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #compare .results .option-card{padding:9px 7px;border-radius:11px}
+ #compare .results .option-index{font-size:.51rem;letter-spacing:.7px}
+ #compare .results .option-card-top h4{font-size:.76rem;line-height:1.3}
+ #compare .results .option-summary{font-size:.65rem;line-height:1.4;margin:6px 0 8px}
+ #compare .results .option-columns{grid-template-columns:minmax(0,1fr);gap:5px}
+ #compare .results .option-columns>div{padding:7px}
+ #compare .results .option-columns b{font-size:.61rem}
+ #compare .results .option-columns ul{font-size:.61rem;line-height:1.35;padding-left:14px;margin-top:4px}
+ #compare .results .option-columns li{margin:3px 0}
+ #compare .results .option-meta{grid-template-columns:minmax(0,1fr);gap:2px;padding-top:6px;margin-top:6px;font-size:.61rem;line-height:1.35}
+ #compare .results .option-meta b{font-size:.58rem}
+ #compare .results .recommend,#compare .results .verify-panel,#compare .results .result-sources,#compare .results .source-status{padding:10px;margin-top:10px}
+ #compare .results .recommend p,#compare .results .verify-panel li,#compare .results .source-status p,#compare .results .result-sources p,#compare .results .note{font-size:.65rem;line-height:1.4}
+ #compare .tool-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #compare .tool-actions .btn{min-width:0;padding:8px 4px;font-size:.61rem;white-space:normal}
+}
+@media(max-width:360px){
+ #compare .wrap{width:calc(100% - 16px)!important}
+ #compare .compare-shell{padding:8px!important}
+ #compare .compare-workspace-head>.tag{max-width:75px}
+ #compare .rail-step{font-size:.44rem}
+ #compare .results-empty{grid-template-columns:58px minmax(0,1fr);gap:7px;padding:9px}
+ #compare .empty-graphic{width:54px;height:54px}
+ #compare .results .option-card{padding:7px 5px}
+ #compare .results .option-card-top h4{font-size:.7rem}
+ #compare .results .option-summary,#compare .results .option-columns ul{font-size:.58rem}
+ #compare .tool-actions .btn{font-size:.56rem}
+}
+html[dir="rtl"] #compare .compare-workspace-head,html[dir="rtl"] #compare .form-panel-head,html[dir="rtl"] #compare .form-submit-row,html[dir="rtl"] #compare .results-zone-head{direction:rtl}
+html[dir="rtl"] #compare .results-empty .placeholder{text-align:right}
+html[dir="rtl"] #compare .results .option-columns ul{padding-left:0;padding-right:17px}
+</style>
+
 </head>
 <body>
 <header><div class="wrap nav">
@@ -2815,27 +2965,36 @@ html[dir="rtl"] #compare .option-columns ul{padding-left:0;padding-right:17px}
  </div>
  <div class="step-detail"><div class="big" id="stepIcon">⌘</div><div><b id="stepTitle">Start with your real needs</b><p id="stepText">Tell SmartHub what you are trying to decide. Add a budget, must-have features, and anything you want to avoid.</p></div></div>
 </div></section>
-<section id="compare"><div class="wrap"><div class="section-head"><div class="eyebrow">The SmartHub comparison lab</div><h2>See the whole picture. <span class="gradient">Not just a list.</span></h2><p>Choose a category and priorities to preview how a guided comparison can work.</p></div>
- <div class="compare-shell"><div class="compare-top"><div><div class="live">SMART COMPARISON WORKSPACE</div><h2>Build your decision view</h2><div style="color:var(--muted);font-size:.9rem">A focused workspace for comparing what matters.</div></div><span class="tag">INTERACTIVE PREVIEW</span></div>
- <div class="compare-grid">
-  <div class="form-panel">
-   <div class="field"><label for="category">What are you comparing?</label><select id="category"><option value="phones">Smartphones</option><option value="laptops">Laptops</option><option value="internet">Internet plans</option><option value="home">Home appliances</option></select></div>
-   <div class="field"><label for="compareNames">Specific products or services (optional)</label><input id="compareNames" placeholder="e.g. Galaxy S25 vs iPhone 17"><small style="display:block;color:var(--muted);font-size:.74rem;margin-top:6px">Enter the exact names you want to compare. Separate them with “vs”.</small></div>
-   <div class="field"><label for="budget">Your budget range</label><select id="budget"><option>Flexible</option><option>Budget friendly</option><option>Mid-range</option><option>Premium</option></select></div>
-   <div class="field"><label for="priority">Your top priority</label><select id="priority"><option value="value">Best overall value</option><option value="performance">Performance</option><option value="price">Lowest price</option><option value="reliability">Reliability</option></select></div>
-   <div class="field"><label for="useCase">What will you mainly use it for? (optional)</label><input id="useCase" placeholder="e.g. university, work, gaming, family use"></div>
-   <div class="field"><label for="extra">Anything else? (optional)</label><input id="extra" placeholder="e.g. long battery life, 5G..."></div>
-   <button class="btn orange" id="compareButton" style="width:100%" onclick="runCompare()">Generate comparison <span>↗</span></button>
-   <p class="note">AI responses may be subject to temporary free-service usage limits. No payment is required to retry later.</p>
+<section id="compare" class="compare-redesign"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">The SmartHub comparison lab</div><h2>See the whole picture. <span class="gradient">Not just a list.</span></h2><p>Choose a category and priorities to preview how a guided comparison can work.</p></div>
+ <div class="compare-shell">
+  <div class="compare-workspace-head">
+   <div class="workspace-brand"><span class="workspace-mark">✳</span><div><div class="live">SMART COMPARISON WORKSPACE</div><h2>Build your decision view</h2></div></div>
+   <span class="tag">INTERACTIVE PREVIEW</span>
   </div>
-  <div class="results" id="results" aria-live="polite"><div class="results-head"><h3>Decision intelligence</h3><span class="tag">AWAITING INPUT</span></div><div class="placeholder"><span class="spark">✳</span><b>Your comparison will appear here</b><p>Set your priorities, then generate a structured view of the options.</p></div></div>
+  <div class="workspace-rail" aria-hidden="true"><span class="rail-step active"><i>01</i><b>SETUP</b></span><span class="rail-line"></span><span class="rail-step"><i>02</i><b>COMPARE</b></span><span class="rail-line"></span><span class="rail-step"><i>03</i><b>DECIDE</b></span></div>
+  <div class="form-panel">
+   <div class="form-panel-head"><div><span class="panel-kicker">01 / YOUR CRITERIA</span><h3>Start with what matters</h3><p>A few details help shape a more useful comparison.</p></div><span class="panel-symbol">⌁</span></div>
+   <div class="compare-fields">
+    <div class="field"><label for="category">What are you comparing?</label><select id="category"><option value="phones">Smartphones</option><option value="laptops">Laptops</option><option value="internet">Internet plans</option><option value="home">Home appliances</option></select></div>
+    <div class="field field-wide"><label for="compareNames">Specific products or services (optional)</label><input id="compareNames" placeholder="e.g. Galaxy S25 vs iPhone 17"><small style="display:block;color:var(--muted);font-size:.74rem;margin-top:6px">Enter the exact names you want to compare. Separate them with “vs”.</small></div>
+    <div class="field"><label for="budget">Your budget range</label><select id="budget"><option>Flexible</option><option>Budget friendly</option><option>Mid-range</option><option>Premium</option></select></div>
+    <div class="field"><label for="priority">Your top priority</label><select id="priority"><option value="value">Best overall value</option><option value="performance">Performance</option><option value="price">Lowest price</option><option value="reliability">Reliability</option></select></div>
+    <div class="field"><label for="useCase">What will you mainly use it for? (optional)</label><input id="useCase" placeholder="e.g. university, work, gaming, family use"></div>
+    <div class="field field-wide"><label for="extra">Anything else? (optional)</label><input id="extra" placeholder="e.g. long battery life, 5G..."></div>
+   </div>
+   <div class="form-submit-row"><p class="note">AI responses may be subject to temporary free-service usage limits. No payment is required to retry later.</p><button class="btn orange" id="compareButton" onclick="runCompare()">Generate comparison <span>↗</span></button></div>
+  </div>
+  <div class="results-zone"><div class="results-zone-head"><div><span class="panel-kicker">02 / YOUR ANALYSIS</span><h3>Decision intelligence</h3></div><span class="results-live"><i></i> READY WHEN YOU ARE</span></div>
+   <div class="results" id="results" aria-live="polite"><div class="results-empty"><div class="empty-graphic"><span>✳</span><i></i><i></i><i></i></div><div class="placeholder"><b>Your comparison will appear here</b><p>Set your priorities, then generate a structured view of the options.</p></div></div></div>
+  </div>
+  <div class="workspace-tools">
+   <div class="tool-actions"><button class="btn outline" type="button" onclick="copyResult()">Copy result</button><button class="btn outline" type="button" onclick="exportPDF()">Export PDF</button><button class="btn outline" type="button" onclick="showHistory()">Comparison history</button></div>
+   <div class="history-panel" id="historyPanel" hidden><div class="history-head"><b>Saved comparisons on this device</b><button class="btn outline" type="button" onclick="clearHistory()">Clear history</button></div><div id="historyList" class="history-list"></div><p class="note">History stays in this browser/device only. It is not synced to an account.</p></div>
+   <div class="follow-panel" id="followPanel" hidden><label for="followInput">Ask a follow-up about this comparison</label><div class="follow-row"><input id="followInput" placeholder="e.g. Which option is better for travel?"><button class="btn orange" type="button" onclick="sendFollowUp()">Ask AI</button></div><div class="suggestions" id="suggestions"><button type="button" onclick="useSuggestion('What are the biggest trade-offs?')">Biggest trade-offs</button><button type="button" onclick="useSuggestion('What should I verify before choosing?')">What should I verify?</button><button type="button" onclick="useSuggestion('Which option best matches my priorities, and why?')">Best fit for me</button></div></div>
+  </div>
  </div>
- <div class="workspace-tools">
-  <div class="tool-actions"><button class="btn outline" type="button" onclick="copyResult()">Copy result</button><button class="btn outline" type="button" onclick="exportPDF()">Export PDF</button><button class="btn outline" type="button" onclick="showHistory()">Comparison history</button></div>
-  <div class="history-panel" id="historyPanel" hidden><div class="history-head"><b>Saved comparisons on this device</b><button class="btn outline" type="button" onclick="clearHistory()">Clear history</button></div><div id="historyList" class="history-list"></div><p class="note">History stays in this browser/device only. It is not synced to an account.</p></div>
-  <div class="follow-panel" id="followPanel" hidden><label for="followInput">Ask a follow-up about this comparison</label><div class="follow-row"><input id="followInput" placeholder="e.g. Which option is better for travel?"><button class="btn orange" type="button" onclick="sendFollowUp()">Ask AI</button></div><div class="suggestions" id="suggestions"><button type="button" onclick="useSuggestion('What are the biggest trade-offs?')">Biggest trade-offs</button><button type="button" onclick="useSuggestion('What should I verify before choosing?')">What should I verify?</button><button type="button" onclick="useSuggestion('Which option best matches my priorities, and why?')">Best fit for me</button></div></div>
- </div>
- </div></div></section>
+</div></section>
 <section id="pricing"><div class="wrap"><div class="section-head"><div class="eyebrow">Plans that grow with you</div><h2>Choose how much <span class="gradient">intelligence you need.</span></h2><p>Start simple. Upgrade when you need more research power and flexibility.</p></div>
  <div class="pricing">
   <article class="card plan"><h3>Free</h3><p>Explore the essentials.</p><div class="price-big">$0 <small>/ forever</small></div><ul><li>Limited comparisons</li><li>Basic research summaries</li><li>Core source links</li><li>Standard response speed</li></ul><button class="btn outline" style="width:100%" onclick="choosePlan('Free')">Get started</button></article>
