@@ -2366,7 +2366,7 @@ function buildComparePrompt(){
  const names={phones:"Smartphones",laptops:"Laptops",internet:"Internet plans",home:"Home appliances"};
  const priorities={value:"overall value",performance:"performance",price:"price",reliability:"reliability"};
  const comparisonTarget=specificItems ? `Compare ONLY these exact products or services: ${specificItems}. Do not replace them with alternatives or add unrelated options. If fewer than two distinct items are provided, ask the user to enter at least two names instead of inventing a second option.` : `Compare useful options in the ${names[category]} category.`;
- return {title:specificItems ? specificItems : names[category],prompt:`You are SmartHub X, a careful research and comparison assistant. ${comparisonTarget}\nCategory: ${names[category]}.\nBudget: ${budget}.\nMain priority: ${priorities[priority]}.\nMain use case: ${useCase||"Not specified"}.\nAdditional requirements: ${extra||"None"}.\n\nMake the recommendation fit the stated use case and budget, not just the general category. Explain briefly why the recommended option fits that use case. If the use case is not specified, do not assume one.\n\nReturn ONLY valid JSON (no markdown fences) using this exact structure: {"overview":"short decision summary","options":[{"name":"option name","summary":"short description","pros":["advantage 1","advantage 2"],"cons":["limitation 1"],"best_for":"who this option suits","price_note":"price context or say not verified"}],"recommendation":{"name":"recommended option, or say no clear winner","reason":"why it fits the stated priority","tradeoffs":"what the user gives up"},"verification":["detail the user should verify"],"limitations":"what cannot be confirmed from the available information"}. When exact names are provided, include each named item and do not silently omit or substitute one. Include 2 to 4 options only when the user has provided enough names or when no exact names were entered. Do not invent exact current prices, availability, ratings, specifications, URLs, or sources. Do not pretend to have searched the live web. If the user's country, exact model, or provider is missing, say so and keep the comparison appropriately general rather than guessing. Do not create numeric scores. Make pros and cons specific and balanced. Keep each field concise and useful. Answer entirely in the website-selected language (${document.documentElement.lang === "ar" ? "Arabic" : "English"}) while keeping the JSON keys exactly as shown.`};
+ return {title:specificItems ? specificItems : names[category],prompt:`You are SmartHub X, a careful research and comparison assistant. ${comparisonTarget}\nCategory: ${names[category]}.\nBudget: ${budget}.\nMain priority: ${priorities[priority]}.\nMain use case: ${useCase||"Not specified"}.\nAdditional requirements: ${extra||"None"}.\n\nMake the recommendation fit the stated use case and budget, not just the general category. Explain briefly why the recommended option fits that use case. If the use case is not specified, do not assume one.\n\nReturn ONLY valid JSON (no markdown fences) using this exact structure: {"overview":"short decision summary","options":[{"name":"option name","summary":"short description","pros":["advantage 1","advantage 2"],"cons":["limitation 1"],"best_for":"who this option suits","price_note":"price context or say not verified"}],"recommendation":{"name":"recommended option, or say no clear winner","reason":"why it fits the stated priority","tradeoffs":"what the user gives up"},"verification":["detail the user should verify"],"limitations":"what cannot be confirmed from the available information"}. When exact names are provided, include each named item and do not silently omit or substitute one. Include 2 to 4 options only when the user has provided enough names or when no exact names were entered. Do not invent exact current prices, availability, ratings, specifications, URLs, or sources. Do not pretend to have searched the live web. If the user's country, exact model, or provider is missing, say so and keep the comparison appropriately general rather than guessing. Do not create numeric scores. Make pros and cons specific and balanced. Keep the entire answer compact for a mobile screen: overview maximum 22 words; each option summary maximum 16 words; exactly 2 short pros of maximum 8 words each; exactly 1 con of maximum 9 words; best_for maximum 8 words; price_note maximum 7 words; recommendation reason maximum 18 words; tradeoffs maximum 10 words; no more than 2 verification points, each maximum 9 words; limitations maximum 12 words. Avoid long paragraphs, repeated ideas, and generic filler. Answer entirely in the website-selected language (${document.documentElement.lang === "ar" ? "Arabic" : "English"}) while keeping the JSON keys exactly as shown.`};
 }
 async function callSmartHub(message, mode = "compare", context = "") {
   const controller = new AbortController();
@@ -2468,9 +2468,29 @@ function formatComparisonText(parsed,fallback){
  if(parsed.limitations)lines.push("\nLIMITATIONS\n"+parsed.limitations);
  return lines.join("\n");
 }
+function compactText(value,maxWords){
+ const words=String(value??"").trim().split(/\s+/).filter(Boolean);
+ return words.length>maxWords?words.slice(0,maxWords).join(" ")+"…":words.join(" ");
+}
 function renderResult(title,reply,data={}){
  const result=document.getElementById("results");
  const parsed=parseComparisonReply(reply);
+ if(parsed){
+  parsed.overview=compactText(parsed.overview,22);
+  parsed.options=(parsed.options||[]).map(o=>({...o,
+   summary:compactText(o.summary,16),
+   pros:(Array.isArray(o.pros)?o.pros:[]).slice(0,2).map(x=>compactText(x,8)),
+   cons:(Array.isArray(o.cons)?o.cons:[]).slice(0,1).map(x=>compactText(x,9)),
+   best_for:compactText(o.best_for,8),
+   price_note:compactText(o.price_note,7)
+  }));
+  if(parsed.recommendation){
+   parsed.recommendation.reason=compactText(parsed.recommendation.reason,18);
+   parsed.recommendation.tradeoffs=compactText(parsed.recommendation.tradeoffs,10);
+  }
+  parsed.verification=(Array.isArray(parsed.verification)?parsed.verification:[]).slice(0,2).map(x=>compactText(x,9));
+  parsed.limitations=compactText(parsed.limitations,12);
+ }
  const sources=Array.isArray(data.sources)?data.sources:[];
  const sourceHtml=sources.length?`<div class="result-sources"><strong>Sources provided with this answer</strong>${sources.map(x=>`<p><a href="${escapeAttr(x.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(x.title||x.url)}</a></p>`).join("")}</div>`:`<div class="source-status"><strong>Source check unavailable</strong><p>Live web search is not connected yet. Current prices, availability, and specifications have not been independently verified. Check the seller or official provider before deciding.</p></div>`;
  let content="";
@@ -2505,6 +2525,44 @@ async function copyResult(){if(!currentResult){showToast("Generate a comparison 
 function exportPDF(){if(!currentResult){showToast("Generate a comparison first.");return;}const w=window.open("","_blank");if(!w){showToast("Allow pop-ups to export the report.");return;}w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>SmartHub X Comparison Report</title><style>body{font:16px/1.7 Arial,sans-serif;max-width:850px;margin:40px auto;padding:0 24px;color:#172a30}h1{color:#087e83}pre{white-space:pre-wrap;font:inherit}
 
 
+
+
+/* SmartHub X — readable full-width mobile comparison */
+@media(max-width:540px){
+  #compare .wrap{width:calc(100% - 22px) !important}
+  #compare .compare-shell{padding:13px !important}
+  #compare .compare-grid{grid-template-columns:minmax(0,1fr) !important;gap:12px !important}
+  #compare .form-panel,#compare .results{width:100% !important;min-width:0 !important;padding:14px !important}
+  #compare .form-panel .field{margin-bottom:11px !important}
+  #compare .form-panel .field label{font-size:.82rem !important;line-height:1.35 !important;margin-bottom:5px !important}
+  #compare .form-panel .field input,#compare .form-panel .field select{
+    width:100% !important;min-height:43px !important;padding:9px 11px !important;font-size:.88rem !important
+  }
+  #compare .form-panel .field small{font-size:.7rem !important;line-height:1.35 !important}
+  #compare #compareButton{min-height:45px !important;font-size:.88rem !important}
+  #compare .form-panel>.note{font-size:.68rem !important;line-height:1.4 !important}
+  #compare .results-head{flex-direction:row !important;align-items:center !important;flex-wrap:wrap !important}
+  #compare .results-head h3{font-size:1rem !important}
+  #compare .decision-overview{padding:13px !important;margin-bottom:13px !important}
+  #compare .decision-overview p{font-size:.88rem !important;line-height:1.5 !important}
+  #compare .options-heading{display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:space-between !important;gap:8px !important}
+  #compare .option-list{grid-template-columns:minmax(0,1fr) !important;gap:10px !important}
+  #compare .option-card{min-width:0 !important;padding:13px !important}
+  #compare .option-card-top h4{font-size:1rem !important;line-height:1.35 !important}
+  #compare .option-summary{font-size:.84rem !important;line-height:1.45 !important}
+  #compare .option-columns{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:9px !important}
+  #compare .option-columns>div{padding:9px !important;min-width:0 !important}
+  #compare .option-columns b{font-size:.76rem !important}
+  #compare .option-columns ul{font-size:.78rem !important;line-height:1.45 !important;padding-left:17px !important}
+  #compare .option-meta{grid-template-columns:100px minmax(0,1fr) !important;gap:6px !important;font-size:.76rem !important}
+  #compare .recommend,#compare .verify-panel,#compare .source-status,#compare .result-sources{padding:12px !important}
+  #compare .recommend p,#compare .verify-panel li,#compare .source-status p,#compare .result-sources p,#compare .note{font-size:.76rem !important;line-height:1.45 !important}
+}
+@media(max-width:360px){
+  #compare .option-meta{grid-template-columns:1fr !important;gap:2px !important}
+  #compare .option-columns{gap:6px !important}
+  #compare .option-columns>div{padding:7px !important}
+}
 
 </style></head><body><h1>SmartHub X</h1><h2>Comparison report</h2><p>Generated ${new Date().toLocaleString()}</p><pre>${escapeHtml(currentResult)}</pre><p>Verify current prices and specifications with original sources.</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();}
 function useSuggestion(q){document.getElementById("followInput").value=q;sendFollowUp();}
