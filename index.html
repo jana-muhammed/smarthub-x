@@ -1780,6 +1780,106 @@ html[dir="rtl"] .popular{right:auto;left:18px}
   #pricing .plan ul{font-size:.57rem !important}
 }
 
+
+/* SmartHub X — mobile card clarity refinement */
+@media (max-width:600px){
+  /* Trust and feature cards: larger icons, readable copy, consistent alignment */
+  #features .cards,
+  section:not(#how):not(#compare):not(#pricing) .cards{
+    gap:9px !important;
+    align-items:stretch !important;
+  }
+  #features .card,
+  section:not(#how):not(#compare):not(#pricing) .cards .card{
+    padding:13px 9px !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    text-align:center !important;
+    min-height:0 !important;
+  }
+  #features .card .icon,
+  section:not(#how):not(#compare):not(#pricing) .cards .card .icon{
+    width:40px !important;height:40px !important;
+    font-size:1.2rem !important;margin:0 auto 10px !important;
+    flex:0 0 40px !important;
+  }
+  #features .card h3,
+  section:not(#how):not(#compare):not(#pricing) .cards .card h3{
+    width:100% !important;font-size:.76rem !important;
+    line-height:1.35 !important;margin:0 0 6px !important;
+    overflow-wrap:normal !important;word-break:normal !important;
+  }
+  #features .card p,
+  section:not(#how):not(#compare):not(#pricing) .cards .card p{
+    width:100% !important;font-size:.67rem !important;
+    line-height:1.45 !important;overflow-wrap:break-word !important;
+  }
+
+  /* Pricing: three balanced cards, clear text, less vertical padding */
+  #pricing .pricing{gap:8px !important;align-items:stretch !important}
+  #pricing .plan{
+    display:flex !important;flex-direction:column !important;
+    padding:13px 9px !important;min-height:0 !important;
+  }
+  #pricing .plan h3{font-size:.9rem !important;line-height:1.25 !important;margin:0 0 5px !important}
+  #pricing .plan p{font-size:.68rem !important;line-height:1.4 !important;min-height:2.7em !important}
+  #pricing .plan .price-big{font-size:1.08rem !important;line-height:1.3 !important;margin:7px 0 3px !important;overflow-wrap:normal !important}
+  #pricing .plan .price-big small{font-size:.62rem !important}
+  #pricing .plan ul{
+    font-size:.65rem !important;line-height:1.35 !important;
+    margin:8px 0 10px !important;padding:0 !important;
+  }
+  #pricing .plan li{margin:5px 0 !important;overflow-wrap:break-word !important}
+  #pricing .plan li:before{margin-right:4px !important}
+  #pricing .plan .btn{font-size:.67rem !important;line-height:1.25 !important;padding:8px 5px !important;margin-top:auto !important}
+  #pricing .popular{font-size:.55rem !important;letter-spacing:.4px !important}
+
+  /* Comparison workspace: compact, readable two-column layout */
+  #compare .compare-shell{padding:12px !important}
+  #compare .compare-top h2{font-size:1.32rem !important;line-height:1.25 !important}
+  #compare .compare-grid{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr) !important;gap:9px !important}
+  #compare .form-panel,#compare .results{padding:11px 9px !important;min-width:0 !important}
+  #compare .field{margin-bottom:8px !important}
+  #compare .field label{font-size:.7rem !important;line-height:1.35 !important;margin-bottom:5px !important}
+  #compare .field input,#compare .field select{
+    padding:9px 7px !important;font-size:.7rem !important;
+    line-height:1.3 !important;min-height:36px !important;
+  }
+  #compare .field small{font-size:.61rem !important;line-height:1.35 !important;margin-top:4px !important}
+  #compare .form-panel>.note{font-size:.61rem !important;line-height:1.4 !important;margin-top:8px !important}
+  #compare #compareButton{font-size:.7rem !important;line-height:1.25 !important;padding:9px 5px !important}
+  #compare .results-head{gap:6px !important;margin-bottom:10px !important}
+  #compare .results-head h3{font-size:.82rem !important;line-height:1.3 !important}
+  #compare .tag{font-size:.56rem !important;line-height:1.2 !important}
+  #compare .placeholder{padding:18px 5px !important}
+  #compare .placeholder b{font-size:.73rem !important;line-height:1.35 !important}
+  #compare .placeholder p{font-size:.66rem !important;line-height:1.45 !important}
+  #compare .placeholder .spark{font-size:1.6rem !important;margin-bottom:5px !important}
+  #compare .decision-overview p,
+  #compare .option-summary,
+  #compare .option-meta,
+  #compare .recommend p,
+  #compare .verify-panel,
+  #compare .source-status,
+  #compare .note{font-size:.67rem !important;line-height:1.45 !important}
+  #compare .option-card{padding:10px 8px !important;margin-bottom:8px !important}
+  #compare .option-card h4{font-size:.76rem !important}
+  #compare .option-card li{font-size:.65rem !important;line-height:1.4 !important}
+  #compare .workspace-tools{gap:9px !important}
+  #compare .tool-actions .btn{font-size:.66rem !important;padding:8px 5px !important}
+}
+@media (max-width:380px){
+  #features .card,section:not(#how):not(#compare):not(#pricing) .cards .card{padding:11px 7px !important}
+  #features .card .icon,section:not(#how):not(#compare):not(#pricing) .cards .card .icon{width:38px !important;height:38px !important;flex-basis:38px !important}
+  #features .card h3,section:not(#how):not(#compare):not(#pricing) .cards .card h3{font-size:.72rem !important}
+  #features .card p,section:not(#how):not(#compare):not(#pricing) .cards .card p{font-size:.64rem !important}
+  #pricing .plan{padding:11px 7px !important}
+  #pricing .plan ul{font-size:.62rem !important}
+  #compare .compare-grid{gap:7px !important}
+  #compare .form-panel,#compare .results{padding:9px 7px !important}
+}
+
 </style>
 </head>
 <body>
