@@ -2072,6 +2072,60 @@ html[dir="rtl"] .popular{right:auto;left:18px}
   #compare .field input,#compare .field select{font-size:.61rem !important}
 }
 
+
+/* SmartHub X — clearer, wider comparison workspace */
+@media(max-width:540px){
+  #compare .wrap{width:calc(100% - 20px) !important;max-width:none !important;margin-inline:auto !important}
+  #compare .compare-shell{width:100% !important;padding:15px 13px !important;border-radius:19px !important;box-sizing:border-box !important}
+  #compare .compare-top{flex-direction:row !important;align-items:center !important;gap:10px !important;margin-bottom:15px !important}
+  #compare .compare-top h2{font-size:1.38rem !important;line-height:1.25 !important}
+  #compare .compare-top>div>div:last-child{font-size:.78rem !important;line-height:1.4 !important}
+  #compare .compare-top .tag{font-size:.58rem !important;white-space:normal !important;text-align:center !important}
+  #compare .compare-grid{display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:12px !important}
+  #compare .form-panel{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;column-gap:11px !important;row-gap:9px !important;padding:13px 12px !important;min-width:0 !important}
+  #compare .form-panel .field{min-width:0 !important;margin:0 !important}
+  #compare .form-panel .field label{font-size:.76rem !important;line-height:1.35 !important;margin-bottom:5px !important}
+  #compare .form-panel .field input,#compare .form-panel .field select{width:100% !important;min-width:0 !important;min-height:39px !important;padding:8px 9px !important;font-size:.76rem !important;box-sizing:border-box !important}
+  #compare .form-panel .field small{font-size:.66rem !important;line-height:1.35 !important}
+  #compare #compareButton,#compare .form-panel>.note{grid-column:1/-1 !important}
+  #compare #compareButton{font-size:.78rem !important;padding:11px 9px !important}
+  #compare .form-panel>.note{font-size:.68rem !important;line-height:1.4 !important;margin:0 !important}
+  #compare .results{width:100% !important;min-width:0 !important;padding:14px 12px !important;box-sizing:border-box !important}
+  #compare .results-head{flex-direction:row !important;align-items:center !important;flex-wrap:wrap !important;gap:7px !important;margin-bottom:12px !important}
+  #compare .results-head h3{font-size:.94rem !important;line-height:1.3 !important}
+  #compare .tag{font-size:.56rem !important;padding:4px 7px !important}
+  #compare .decision-overview{padding:13px !important;margin-bottom:12px !important}
+  #compare .decision-overview p{font-size:.82rem !important;line-height:1.5 !important}
+  #compare .options-heading{display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:space-between !important;gap:8px !important;margin:12px 0 9px !important}
+  #compare .options-heading h4{font-size:.9rem !important}
+  #compare .options-heading span{font-size:.68rem !important}
+  #compare .option-list{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+  #compare .option-card{min-width:0 !important;padding:11px 9px !important;margin:0 !important}
+  #compare .option-card-top h4{font-size:.85rem !important;line-height:1.35 !important;overflow-wrap:anywhere !important}
+  #compare .option-summary{font-size:.75rem !important;line-height:1.45 !important;margin:7px 0 9px !important}
+  #compare .option-columns{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:6px !important}
+  #compare .option-columns>div{padding:7px 6px !important;min-width:0 !important}
+  #compare .option-columns b{font-size:.66rem !important}
+  #compare .option-columns ul{padding-left:13px !important;font-size:.68rem !important;line-height:1.4 !important}
+  #compare .option-columns li{margin:4px 0 !important;overflow-wrap:anywhere !important}
+  #compare .option-meta{grid-template-columns:75px minmax(0,1fr) !important;gap:6px !important;font-size:.68rem !important;line-height:1.4 !important;overflow-wrap:anywhere !important}
+  #compare .recommend,#compare .verify-panel,#compare .source-status,#compare .result-sources{padding:12px !important;font-size:.76rem !important;line-height:1.5 !important}
+  #compare .recommend p,#compare .verify-panel li,#compare .source-status p,#compare .result-sources p,#compare .note{font-size:.74rem !important;line-height:1.5 !important}
+  #compare .workspace-tools{margin-top:12px !important}
+  #compare .tool-actions{display:flex !important;flex-wrap:wrap !important;gap:7px !important}
+  #compare .tool-actions .btn{font-size:.7rem !important;padding:9px 8px !important}
+}
+@media(max-width:380px){
+  #compare .wrap{width:calc(100% - 14px) !important}
+  #compare .compare-shell{padding:12px 10px !important}
+  #compare .form-panel{column-gap:8px !important;padding:11px 9px !important}
+  #compare .form-panel .field label{font-size:.7rem !important}
+  #compare .form-panel .field input,#compare .form-panel .field select{font-size:.7rem !important}
+  #compare .option-list{gap:7px !important}
+  #compare .option-card{padding:9px 7px !important}
+  #compare .option-columns{grid-template-columns:1fr !important}
+}
+
 </style>
 </head>
 <body>
