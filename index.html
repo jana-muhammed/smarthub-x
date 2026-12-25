@@ -1742,8 +1742,6 @@ function applyLanguage(lang){
 }
 function toggleLanguage(){applyLanguage(document.documentElement.lang==="ar"?"en":"ar");}
 document.addEventListener("DOMContentLoaded",()=>{let lang="en";try{lang=localStorage.getItem("smarthubx_language")||"en";}catch(e){}applyLanguage(lang);});
-const languageObserver=new MutationObserver(()=>{if(document.documentElement.lang==="ar")applyLanguage("ar");});
-languageObserver.observe(document.body,{childList:true,subtree:true});
 
 const stepData=[
  ["⌘","Start with your real needs","Tell SmartHub what you are trying to decide. Add a budget, must-have features, and anything you want to avoid."],
