@@ -2513,6 +2513,47 @@ html[dir="rtl"] .popular{right:auto;left:18px}
     align-self: stretch !important;
   }
 }
+
+/* Slightly smaller pricing cards — dimensions only */
+@media screen and (max-width: 850px) {
+  html body #pricing .wrap > .pricing {
+    width: calc(100% - 24px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    align-items: start !important;
+  }
+  html body #pricing .wrap > .pricing > article.plan {
+    align-self: start !important;
+    padding-top: 9px !important;
+    padding-bottom: 9px !important;
+  }
+  html body #pricing .wrap > .pricing > article.plan > p {
+    min-height: 0 !important;
+    margin-bottom: 5px !important;
+  }
+  html body #pricing .wrap > .pricing > article.plan .price-big {
+    margin-top: 3px !important;
+    margin-bottom: 6px !important;
+  }
+  html body #pricing .wrap > .pricing > article.plan ul {
+    flex: 0 0 auto !important;
+    margin-bottom: 7px !important;
+  }
+  html body #pricing .wrap > .pricing > article.plan li {
+    margin-top: 3px !important;
+    margin-bottom: 3px !important;
+  }
+  html body #pricing .wrap > .pricing > article.plan .btn {
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+}
+@media screen and (max-width: 390px) {
+  html body #pricing .wrap > .pricing > article.plan {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+}
 </style>
 </head>
 <body>
