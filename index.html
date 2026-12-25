@@ -3570,7 +3570,6 @@ async function translateCurrentResult(targetLanguage){
   const parsed=JSON.parse(String(translated.reply||"").trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,""));
   if(!parsed||!parsed.comparison||!Array.isArray(parsed.comparison.options))throw new Error("Invalid translated comparison");
   renderResult(typeof parsed.title==="string"?parsed.title:originalTitle,JSON.stringify(parsed.comparison),originalData);
-  currentComparison=instruction;
   if(typeof showToast==="function")showToast("Comparison language updated.");
  }catch(error){
   if(requestId===resultTranslationRequest&&typeof showToast==="function")showToast("Could not translate the comparison. Please try again.");
