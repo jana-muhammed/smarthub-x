@@ -3128,6 +3128,69 @@ html[dir="rtl"] #compare .results .option-columns ul{padding-left:0;padding-righ
   }
 }
 </style>
+<style id="mobile-rtl-overflow-and-menu-fix">
+@media screen and (max-width:600px){
+  /* Keep the viewport fixed when switching between LTR and RTL */
+  html,body{
+    width:100% !important;
+    max-width:100% !important;
+    overflow-x:clip !important;
+  }
+  body{position:relative !important}
+  header,main,#home,.wrap{
+    max-width:100% !important;
+    box-sizing:border-box !important;
+  }
+  header{overflow-x:clip !important}
+  main{overflow-x:clip !important}
+
+  /* Mobile navigation is closed by default */
+  .nav nav{
+    display:none !important;
+    position:static !important;
+    inset:auto !important;
+    transform:none !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    flex:0 0 100% !important;
+    order:3 !important;
+    box-sizing:border-box !important;
+    overflow-x:hidden !important;
+    overflow-y:visible !important;
+    white-space:normal !important;
+  }
+  .nav.menu-open nav{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    gap:3px !important;
+  }
+  .nav nav a{
+    display:block !important;
+    width:100% !important;
+    max-width:100% !important;
+    box-sizing:border-box !important;
+    white-space:normal !important;
+  }
+
+  /* Keep the three-line menu control available on phones */
+  .nav .menu{
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:40px !important;
+    height:40px !important;
+    flex:0 0 40px !important;
+    margin:0 !important;
+    padding:0 !important;
+    line-height:1 !important;
+    position:static !important;
+    z-index:5 !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header><div class="wrap nav">
