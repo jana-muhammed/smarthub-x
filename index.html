@@ -3352,6 +3352,7 @@ function applyLanguage(lang){
  const t=document.getElementById("languageToggle");if(t){t.textContent=ar?"English":"العربية";t.setAttribute("aria-label",ar?"Switch to English":"التبديل إلى العربية");}
  const activeStep=document.querySelector(".step.active");if(activeStep&&typeof updateStepDetail==="function")updateStepDetail(Number(activeStep.dataset.step));
  try{localStorage.setItem("smarthubx_language",lang);}catch(e){}
+ if(currentResultReply&&currentResultLanguage!==lang)translateCurrentResult(lang);
 }
 function toggleLanguage(){applyLanguage(document.documentElement.lang==="ar"?"en":"ar");}
 document.addEventListener("DOMContentLoaded",()=>{let lang="en";try{lang=localStorage.getItem("smarthubx_language")||"en";}catch(e){}applyLanguage(lang);});
@@ -3380,6 +3381,12 @@ const sample={
 };
 let currentComparison="";
 let currentResult="";
+let currentResultTitle="";
+let currentResultReply="";
+let currentResultData={};
+let currentResultLanguage="";
+let resultTranslationBusy=false;
+let resultTranslationRequest=0;
 let historyItems=[];
 try{historyItems=JSON.parse(localStorage.getItem("smarthubx_history")||"[]");if(!Array.isArray(historyItems))historyItems=[];}catch(e){historyItems=[];}
 function buildComparePrompt(){
@@ -3501,6 +3508,10 @@ function compactText(value,maxWords){
  return words.length>maxWords?words.slice(0,maxWords).join(" ")+"…":words.join(" ");
 }
 function renderResult(title,reply,data={}){
+ currentResultTitle=title;
+ currentResultReply=reply;
+ currentResultData=data||{};
+ currentResultLanguage=document.documentElement.lang==="ar"?"ar":"en";
  const result=document.getElementById("results");
  const parsed=parseComparisonReply(reply);
  if(parsed){
@@ -3541,6 +3552,31 @@ console.log("SmartHub X: runCompare started");
  try{const data=await callSmartHub(prompt,"compare","");renderResult(title,data.reply,data);saveHistory(title,prompt,data.reply);}
  catch(error){showAIError(error);}
  finally{button.disabled=false;}
+}
+async function translateCurrentResult(targetLanguage){
+ if(resultTranslationBusy||!currentResultReply)return;
+ const requestId=++resultTranslationRequest;
+ const sourceLanguage=currentResultLanguage==="ar"?"Arabic":"English";
+ const targetName=targetLanguage==="ar"?"Arabic":"English";
+ const originalTitle=currentResultTitle;
+ const originalReply=currentResultReply;
+ const originalData=currentResultData;
+ resultTranslationBusy=true;
+ if(typeof showToast==="function")showToast("Translating the comparison...");
+ const instruction=`Translate this existing SmartHub X comparison from ${sourceLanguage} to ${targetName}. Do NOT perform a new comparison and do NOT change, add, remove, or reinterpret any facts, options, prices, URLs, recommendations, pros, cons, or caveats. Translate every human-readable text value, including the title, while keeping product names, model numbers, brand names, URLs, and the JSON keys unchanged. Return ONLY valid JSON in exactly this shape: {"title":"translated title","comparison":{"overview":"...","options":[{"name":"...","summary":"...","pros":["..."],"cons":["..."],"best_for":"...","price_note":"..."}],"recommendation":{"name":"...","reason":"...","tradeoffs":"..."},"verification":["..."],"limitations":"..."}}. Preserve the same number and order of options and list items. If a field is absent, keep it absent.\n\nOriginal title: ${originalTitle}\nOriginal comparison JSON/text:\n${originalReply}`;
+ try{
+  const translated=await callSmartHub(instruction,"compare","");
+  if(requestId!==resultTranslationRequest)return;
+  const parsed=JSON.parse(String(translated.reply||"").trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,""));
+  if(!parsed||!parsed.comparison||!Array.isArray(parsed.comparison.options))throw new Error("Invalid translated comparison");
+  renderResult(typeof parsed.title==="string"?parsed.title:originalTitle,JSON.stringify(parsed.comparison),originalData);
+  currentComparison=instruction;
+  if(typeof showToast==="function")showToast("Comparison language updated.");
+ }catch(error){
+  if(requestId===resultTranslationRequest&&typeof showToast==="function")showToast("Could not translate the comparison. Please try again.");
+ }finally{
+  if(requestId===resultTranslationRequest)resultTranslationBusy=false;
+ }
 }
 function showAIError(error){const messages={FREE_LIMIT_REACHED:"The available free AI usage limit has been reached for now. Please try again later. No payment is required.",RATE_LIMITED:"There are too many requests right now. Please wait and try again.",AI_TEMPORARILY_UNAVAILABLE:"SmartHub X AI is temporarily busy. Please try again later.",CONNECTION_ERROR:"SmartHub X could not connect to the AI service. Please check your connection and try again.",GEMINI_REQUEST_FAILED:"The AI service could not complete this request. Please try again later."};let message=messages[error.code];if(!message&&error.status===429)message="The free AI usage limit may have been reached. Please wait and try again later.";else if(!message&&error.status>=500)message="SmartHub X AI is temporarily unavailable. Please try again later.";else if(!message)message=error.message||"Something went wrong. Please try again later.";document.getElementById("results").innerHTML=`<div class="results-head"><h3>AI temporarily unavailable</h3><span class="tag">PLEASE NOTE</span></div><div class="recommend"><strong>SmartHub X message</strong><p>${escapeHtml(message)}</p><p>Your other SmartHub X website sections remain available. No payment is required to retry later.</p></div>`;}
 function saveHistory(title,prompt,reply){historyItems.unshift({id:Date.now(),title,prompt,reply,created:new Date().toLocaleString()});historyItems=historyItems.slice(0,20);try{localStorage.setItem("smarthubx_history",JSON.stringify(historyItems));}catch(e){showToast("Could not save history on this device.");}}
