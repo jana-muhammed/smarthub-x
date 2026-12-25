@@ -1588,6 +1588,104 @@ html[dir="rtl"] .field input,html[dir="rtl"] .field select,html[dir="rtl"] .foll
 html[dir="rtl"] .proof span:before,html[dir="rtl"] .live:before,html[dir="rtl"] .plan li:before{margin-right:0;margin-left:8px}
 html[dir="rtl"] .fc1{right:auto;left:0}html[dir="rtl"] .fc2{left:auto;right:0}html[dir="rtl"] .fc3{right:auto;left:24px}
 html[dir="rtl"] .popular{right:auto;left:18px}
+
+/* SmartHub X — compact responsive card layout */
+@media (min-width:601px){
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+}
+@media (min-width:700px) and (max-width:1100px){
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+  .compare-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) !important}
+  .pricing{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+  .plan{min-width:0;padding:20px 16px}
+}
+@media (max-width:600px){
+  section{padding:38px 0 !important}
+  .section-head{margin-bottom:20px !important}
+  .cards{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+  }
+  .card{
+    min-width:0 !important;
+    padding:14px 12px !important;
+    border-radius:15px !important;
+  }
+  .card .icon{width:36px;height:36px;margin-bottom:10px}
+  .card h3{font-size:.88rem;line-height:1.35}
+  .card p{font-size:.76rem;line-height:1.5}
+  .steps{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:11px !important;
+    margin-top:0 !important;
+    position:static !important;
+  }
+  .steps:before{display:none !important}
+  .step{
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:166px !important;
+    padding:14px 12px !important;
+    text-align:left !important;
+    color:var(--text) !important;
+    background:linear-gradient(145deg,rgba(16,53,65,.86),rgba(7,30,39,.92)) !important;
+    border:1px solid var(--line) !important;
+    border-radius:16px !important;
+    box-shadow:var(--shadow) !important;
+  }
+  .step:before{display:block !important;width:34px !important;margin:0 0 9px !important}
+  .step-icon{
+    display:grid !important;
+    place-items:center !important;
+    width:36px !important;height:36px !important;
+    margin:0 0 10px !important;
+    border-radius:11px !important;
+    font-size:1.12rem !important;
+  }
+  .step-num{
+    display:block !important;
+    width:auto !important;height:auto !important;
+    margin:0 !important;padding:0 !important;
+    border:0 !important;border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    color:var(--orange) !important;
+    font-size:.68rem !important;
+    letter-spacing:1px !important;
+    text-align:left !important;
+  }
+  .step h3{font-size:.86rem !important;line-height:1.35 !important;margin:7px 0 5px !important}
+  .step p{display:block !important;font-size:.74rem !important;line-height:1.45 !important;color:var(--muted) !important}
+  .step.active{
+    border-color:var(--cyan) !important;
+    background:linear-gradient(145deg,#10464d,#0b2934) !important;
+    box-shadow:0 0 25px #23c9be20 !important;
+  }
+  .step-detail{margin-top:13px !important;padding:13px !important}
+  .hero-buttons{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .hero-buttons .btn{min-height:46px !important;font-size:.76rem !important}
+  .hero .proof{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:7px 10px !important;font-size:.74rem !important}
+  .tool-actions{display:flex !important;flex-wrap:wrap !important}
+  .tool-actions .btn{flex:1 1 42% !important}
+  .suggestions{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .suggestions button{width:100% !important;text-align:center !important}
+  .pricing{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+  .plan{min-width:0 !important;padding:16px 12px !important}
+  .plan:last-child{grid-column:1/-1}
+  .plan .price-big{font-size:1.7rem}
+}
+@media (max-width:380px){
+  .step{min-height:158px !important;padding:12px 10px !important}
+  .step h3{font-size:.81rem !important}
+  .step p{font-size:.7rem !important}
+  .card{padding:12px 10px !important}
+  .card h3{font-size:.83rem}
+  .card p{font-size:.72rem}
+}
+
 </style>
 </head>
 <body>
