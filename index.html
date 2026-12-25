@@ -2245,6 +2245,35 @@ html[dir="rtl"] .popular{right:auto;left:18px}
   #compare .option-columns ul{font-size:.65rem !important}
 }
 
+
+/* Final compact result layout: keep information, remove excess vertical space */
+@media(max-width:850px){
+ #compare .results{padding:9px 8px!important}
+ #compare .results-head{margin:0 0 6px!important;gap:5px!important}
+ #compare .decision-overview{padding:7px 8px!important;margin:0 0 6px!important}
+ #compare .decision-kicker{font-size:.58rem!important;letter-spacing:.7px!important}
+ #compare .decision-overview p{font-size:.7rem!important;line-height:1.25!important;margin:3px 0 0!important}
+ #compare .options-heading{margin:5px 0!important}
+ #compare .options-heading h4{font-size:.78rem!important;margin:0!important}
+ #compare .options-heading span{font-size:.6rem!important}
+ #compare .option-list{gap:5px!important}
+ #compare .option-card{padding:7px 8px!important;border-radius:9px!important}
+ #compare .option-index{font-size:.52rem!important}
+ #compare .option-card-top{gap:3px!important}
+ #compare .option-card-top h4{font-size:.76rem!important;margin:0!important;line-height:1.15!important}
+ #compare .option-summary{font-size:.66rem!important;line-height:1.2!important;margin:3px 0 4px!important}
+ #compare .option-columns{gap:4px!important}
+ #compare .option-columns>div{padding:4px 5px!important}
+ #compare .option-columns b{font-size:.57rem!important}
+ #compare .option-columns ul{font-size:.6rem!important;line-height:1.18!important;margin:2px 0 0!important;padding-left:12px!important}
+ #compare .option-columns li{margin:1px 0!important}
+ #compare .option-meta{grid-template-columns:58px minmax(0,1fr)!important;font-size:.59rem!important;line-height:1.18!important;margin-top:3px!important;gap:3px!important}
+ #compare .recommend,#compare .verify-panel,#compare .source-status,#compare .result-sources{margin-top:5px!important;padding:7px 8px!important}
+ #compare .recommend strong,#compare .verify-panel strong,#compare .source-status strong,#compare .result-sources strong{font-size:.68rem!important}
+ #compare .recommend h4{font-size:.75rem!important;margin:2px 0!important}
+ #compare .recommend p,#compare .verify-panel li,#compare .source-status p,#compare .result-sources p{font-size:.62rem!important;line-height:1.2!important;margin:2px 0!important}
+ #compare .results>.note{font-size:.56rem!important;line-height:1.2!important;margin:5px 0 0!important}
+}
 </style>
 </head>
 <body>
@@ -2437,7 +2466,7 @@ function buildComparePrompt(){
  const names={phones:"Smartphones",laptops:"Laptops",internet:"Internet plans",home:"Home appliances"};
  const priorities={value:"overall value",performance:"performance",price:"price",reliability:"reliability"};
  const comparisonTarget=specificItems ? `Compare ONLY these exact products or services: ${specificItems}. Do not replace them with alternatives or add unrelated options. If fewer than two distinct items are provided, ask the user to enter at least two names instead of inventing a second option.` : `Compare useful options in the ${names[category]} category.`;
- return {title:specificItems ? specificItems : names[category],prompt:`You are SmartHub X, a careful research and comparison assistant. ${comparisonTarget}\nCategory: ${names[category]}.\nBudget: ${budget}.\nMain priority: ${priorities[priority]}.\nMain use case: ${useCase||"Not specified"}.\nAdditional requirements: ${extra||"None"}.\n\nMake the recommendation fit the stated use case and budget, not just the general category. Explain briefly why the recommended option fits that use case. If the use case is not specified, do not assume one.\n\nReturn ONLY valid JSON (no markdown fences) using this exact structure: {"overview":"short decision summary","options":[{"name":"option name","summary":"short description","pros":["advantage 1","advantage 2"],"cons":["limitation 1"],"best_for":"who this option suits","price_note":"price context or say not verified"}],"recommendation":{"name":"recommended option, or say no clear winner","reason":"why it fits the stated priority","tradeoffs":"what the user gives up"},"verification":["detail the user should verify"],"limitations":"what cannot be confirmed from the available information"}. When exact names are provided, include each named item and do not silently omit or substitute one. Include 2 to 4 options only when the user has provided enough names or when no exact names were entered. Do not invent exact current prices, availability, ratings, specifications, URLs, or sources. Do not pretend to have searched the live web. If the user's country, exact model, or provider is missing, say so and keep the comparison appropriately general rather than guessing. Do not create numeric scores. Make pros and cons specific and balanced. Keep the entire answer compact for a mobile screen: overview maximum 22 words; each option summary maximum 16 words; exactly 2 short pros of maximum 8 words each; exactly 1 con of maximum 9 words; best_for maximum 8 words; price_note maximum 7 words; recommendation reason maximum 18 words; tradeoffs maximum 10 words; no more than 2 verification points, each maximum 9 words; limitations maximum 12 words. Avoid long paragraphs, repeated ideas, and generic filler. Answer entirely in the website-selected language (${document.documentElement.lang === "ar" ? "Arabic" : "English"}) while keeping the JSON keys exactly as shown.`};
+ return {title:specificItems ? specificItems : names[category],prompt:`You are SmartHub X, a careful research and comparison assistant. ${comparisonTarget}\nCategory: ${names[category]}.\nBudget: ${budget}.\nMain priority: ${priorities[priority]}.\nMain use case: ${useCase||"Not specified"}.\nAdditional requirements: ${extra||"None"}.\n\nMake the recommendation fit the stated use case and budget, not just the general category. Explain briefly why the recommended option fits that use case. If the use case is not specified, do not assume one.\n\nReturn ONLY valid JSON (no markdown fences) using this exact structure: {"overview":"short decision summary","options":[{"name":"option name","summary":"short description","pros":["advantage 1","advantage 2"],"cons":["limitation 1"],"best_for":"who this option suits","price_note":"price context or say not verified"}],"recommendation":{"name":"recommended option, or say no clear winner","reason":"why it fits the stated priority","tradeoffs":"what the user gives up"},"verification":["detail the user should verify"],"limitations":"what cannot be confirmed from the available information"}. When exact names are provided, include each named item and do not silently omit or substitute one. Include 2 to 4 options only when the user has provided enough names or when no exact names were entered. Do not invent exact current prices, availability, ratings, specifications, URLs, or sources. Do not pretend to have searched the live web. If the user's country, exact model, or provider is missing, say so and keep the comparison appropriately general rather than guessing. Do not create numeric scores. Make pros and cons specific and balanced. Keep the entire answer VERY compact: normally compare exactly 2 options (but include every exact item the user named); overview maximum 12 words; each option summary maximum 8 words; exactly 2 pros of maximum 4 words each; exactly 1 con of maximum 5 words; best_for maximum 5 words; price_note maximum 4 words; recommendation reason maximum 10 words; tradeoffs maximum 6 words; only 1 verification point of maximum 7 words; limitations maximum 8 words. Use short phrases, not sentences. No introductions, no repeated ideas, no filler, and no extra sections. Answer entirely in the website-selected language (${document.documentElement.lang === "ar" ? "Arabic" : "English"}) while keeping the JSON keys exactly as shown.`};
 }
 async function callSmartHub(message, mode = "compare", context = "") {
   const controller = new AbortController();
@@ -2520,7 +2549,9 @@ function escapeHtml(value) {
 }
  function parseComparisonReply(reply){
  let raw=String(reply||"").trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"");
- try{const parsed=JSON.parse(raw);if(parsed&&typeof parsed==="object"&&Array.isArray(parsed.options))return parsed;}catch(e){}
+ const candidates=[raw],first=raw.indexOf("{"),last=raw.lastIndexOf("}");
+ if(first>=0&&last>first)candidates.push(raw.slice(first,last+1));
+ for(const candidate of candidates){try{const parsed=JSON.parse(candidate);if(parsed&&typeof parsed==="object"&&Array.isArray(parsed.options))return parsed;}catch(e){}}
  return null;
 }
 function formatComparisonText(parsed,fallback){
