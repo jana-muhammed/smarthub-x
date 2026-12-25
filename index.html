@@ -3010,6 +3010,24 @@ html[dir="rtl"] #compare .results .option-columns ul{padding-left:0;padding-righ
   #compare .results .option-meta span{overflow-wrap:anywhere !important}
 }
 </style>
+<style id="mobile-page-scroll-fix">
+@media screen and (max-width:540px){
+  #compare{overflow:visible !important}
+  #compare .compare-grid{overflow:visible !important;min-height:0 !important}
+  #compare .results{
+    overflow:visible !important;
+    max-height:none !important;
+    height:auto !important;
+    touch-action:pan-y pinch-zoom !important;
+    overscroll-behavior-y:auto !important;
+  }
+  #compare .results .option-list{
+    touch-action:pan-x pan-y pinch-zoom !important;
+    overscroll-behavior-x:contain !important;
+    overscroll-behavior-y:auto !important;
+  }
+}
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -3375,24 +3393,7 @@ function exportPDF(){if(!currentResult){showToast("Generate a comparison first."
 
 
 </style>
-<style id="mobile-page-scroll-fix">
-@media screen and (max-width:540px){
-  #compare{overflow:visible !important}
-  #compare .compare-grid{overflow:visible !important;min-height:0 !important}
-  #compare .results{
-    overflow:visible !important;
-    max-height:none !important;
-    height:auto !important;
-    touch-action:pan-y pinch-zoom !important;
-    overscroll-behavior-y:auto !important;
-  }
-  #compare .results .option-list{
-    touch-action:pan-x pan-y pinch-zoom !important;
-    overscroll-behavior-x:contain !important;
-    overscroll-behavior-y:auto !important;
-  }
-}
-</style>
+
 
 </head><body><h1>SmartHub X</h1><h2>Comparison report</h2><p>Generated ${new Date().toLocaleString()}</p><pre>${escapeHtml(currentResult)}</pre><p>Verify current prices and specifications with original sources.</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();}
 function useSuggestion(q){document.getElementById("followInput").value=q;sendFollowUp();}
