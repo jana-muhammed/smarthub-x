@@ -2174,6 +2174,41 @@ html[dir="rtl"] .popular{right:auto;left:18px}
   #compare .option-columns{grid-template-columns:1fr !important}
 }
 
+
+/* SmartHub X — mobile comparison layout (main page stylesheet) */
+@media(max-width:850px){
+  #compare .wrap{width:calc(100% - 24px) !important}
+  #compare .compare-shell{padding:14px !important}
+  #compare .compare-grid{display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:13px !important}
+  #compare .form-panel,#compare .results{width:100% !important;min-width:0 !important;padding:15px !important}
+  #compare .form-panel .field{margin-bottom:11px !important}
+  #compare .form-panel .field label{font-size:.82rem !important;line-height:1.35 !important;margin-bottom:5px !important}
+  #compare .form-panel .field input,#compare .form-panel .field select{width:100% !important;min-height:43px !important;padding:9px 11px !important;font-size:.88rem !important}
+  #compare .form-panel .field small{font-size:.7rem !important;line-height:1.35 !important}
+  #compare #compareButton{min-height:45px !important;font-size:.88rem !important}
+  #compare .form-panel>.note{font-size:.68rem !important;line-height:1.4 !important}
+  #compare .results-head{display:flex !important;flex-direction:row !important;align-items:center !important;flex-wrap:wrap !important}
+  #compare .results-head h3{font-size:1rem !important}
+  #compare .decision-overview{padding:13px !important;margin-bottom:13px !important}
+  #compare .decision-overview p{font-size:.88rem !important;line-height:1.5 !important}
+  #compare .options-heading{display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:space-between !important;gap:8px !important}
+  #compare .option-list{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+  #compare .option-card{min-width:0 !important;padding:13px !important}
+  #compare .option-card-top h4{font-size:1rem !important;line-height:1.35 !important}
+  #compare .option-summary{font-size:.84rem !important;line-height:1.45 !important}
+  #compare .option-columns{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:9px !important}
+  #compare .option-columns>div{padding:9px !important;min-width:0 !important}
+  #compare .option-columns b{font-size:.76rem !important}
+  #compare .option-columns ul{font-size:.78rem !important;line-height:1.45 !important;padding-left:17px !important}
+  #compare .option-meta{grid-template-columns:90px minmax(0,1fr) !important;gap:6px !important;font-size:.76rem !important}
+  #compare .recommend,#compare .verify-panel,#compare .source-status,#compare .result-sources{padding:12px !important}
+  #compare .recommend p,#compare .verify-panel li,#compare .source-status p,#compare .result-sources p,#compare .note{font-size:.76rem !important;line-height:1.45 !important}
+}
+@media(max-width:390px){
+  #compare .option-list{grid-template-columns:minmax(0,1fr) !important}
+  #compare .option-meta{grid-template-columns:1fr !important;gap:2px !important}
+}
+
 </style>
 </head>
 <body>
