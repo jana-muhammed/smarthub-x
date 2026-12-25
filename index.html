@@ -3028,6 +3028,45 @@ html[dir="rtl"] #compare .results .option-columns ul{padding-left:0;padding-righ
   }
 }
 </style>
+
+<style id="mobile-form-fields-and-language-fix">
+@media screen and (max-width:600px){
+  /* Make the six comparison inputs slightly easier to see and tap */
+  #compare .compare-fields .field input,
+  #compare .compare-fields .field select{
+    min-height:46px !important;
+    padding:10px 12px !important;
+    font-size:.82rem !important;
+    box-sizing:border-box !important;
+  }
+  #compare .compare-fields .field label{
+    font-size:.76rem !important;
+    margin-bottom:8px !important;
+  }
+
+  /* Keep the Arabic language switch visible in the compact phone header */
+  .nav{position:relative !important}
+  .nav-actions{
+    display:flex !important;
+    position:absolute !important;
+    top:10px !important;
+    right:60px !important;
+    width:auto !important;
+    grid-column:auto !important;
+    grid-row:auto !important;
+    gap:0 !important;
+    z-index:35 !important;
+  }
+  .nav-actions .btn:not(.language-toggle){display:none !important}
+  .nav-actions .language-toggle{
+    display:inline-flex !important;
+    min-height:40px !important;
+    padding:8px 11px !important;
+    font-size:.76rem !important;
+    white-space:nowrap !important;
+  }
+}
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
