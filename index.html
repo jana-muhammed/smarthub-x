@@ -2581,6 +2581,83 @@ html[dir="rtl"] .popular{right:auto;left:18px}
   }
 }
 </style>
+<style id="pricing-compact-wider-tune">
+/* Pricing cards: a little wider, noticeably more compact vertically */
+@media screen and (max-width: 850px) {
+  html body #pricing .wrap > .pricing {
+    width: calc(100% + 14px) !important;
+    max-width: none !important;
+    margin-left: -7px !important;
+    margin-right: -7px !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    box-sizing: border-box !important;
+  }
+  html body #pricing .wrap > .pricing > article.plan {
+    min-width: 0 !important;
+    padding: 7px 6px !important;
+    border-radius: 12px !important;
+    align-self: start !important;
+    box-sizing: border-box !important;
+  }
+  html body #pricing .wrap > .pricing > article.plan .popular {
+    font-size: .43rem !important;
+    line-height: 1.15 !important;
+    padding: 3px 4px !important;
+    margin-bottom: 4px !important;
+  }
+  html body #pricing .wrap > .pricing > article.plan h3 {
+    font-size: .82rem !important;
+    line-height: 1.15 !important;
+    margin: 2px 0 4px !important;
+  }
+  html body #pricing .wrap > .pricing > article.plan > p {
+    font-size: .59rem !important;
+    line-height: 1.25 !important;
+    min-height: 0 !important;
+    margin: 0 0 4px !important;
+  }
+  html body #pricing .wrap > .pricing > article.plan .price-big {
+    font-size: .88rem !important;
+    line-height: 1.15 !important;
+    margin: 3px 0 5px !important;
+  }
+  html body #pricing .wrap > .pricing > article.plan .price-big small {
+    font-size: .5rem !important;
+  }
+  html body #pricing .wrap > .pricing > article.plan ul {
+    padding-left: 11px !important;
+    margin: 0 0 5px !important;
+    flex: 0 0 auto !important;
+    font-size: .56rem !important;
+    line-height: 1.22 !important;
+  }
+  html body #pricing .wrap > .pricing > article.plan li {
+    font-size: .56rem !important;
+    line-height: 1.22 !important;
+    margin: 3px 0 !important;
+  }
+  html body #pricing .wrap > .pricing > article.plan .btn {
+    min-height: 30px !important;
+    padding: 5px 3px !important;
+    font-size: .54rem !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+  }
+}
+@media screen and (max-width: 390px) {
+  html body #pricing .wrap > .pricing {
+    width: calc(100% + 10px) !important;
+    margin-left: -5px !important;
+    margin-right: -5px !important;
+    gap: 3px !important;
+  }
+  html body #pricing .wrap > .pricing > article.plan {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+  }
+}
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
