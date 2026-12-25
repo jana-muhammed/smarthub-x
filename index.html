@@ -2406,6 +2406,43 @@ html[dir="rtl"] .popular{right:auto;left:18px}
   #compare .results .recommend p,#compare .results .verify-panel li,#compare .results .source-status p,#compare .results .result-sources p{font-size:.66rem!important;line-height:1.4!important;margin:4px 0!important;overflow-wrap:anywhere!important}
   #compare .results>.note{display:block!important;font-size:.59rem!important;line-height:1.35!important;margin:8px 0 0!important;overflow-wrap:anywhere!important}
 }
+
+/* Pricing plans — three compact, balanced cards on phone and tablet */
+@media(max-width:850px){
+  #pricing .pricing{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:8px!important;
+    align-items:stretch!important;
+  }
+  #pricing .plan{
+    display:flex!important;
+    flex-direction:column!important;
+    min-width:0!important;
+    width:100%!important;
+    padding:13px 9px!important;
+    border-radius:14px!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+  }
+  #pricing .plan h3{font-size:.92rem!important;line-height:1.2!important;margin:3px 0 6px!important}
+  #pricing .plan>p{font-size:.67rem!important;line-height:1.4!important;min-height:38px!important;margin:0 0 8px!important}
+  #pricing .plan .price-big{font-size:1.05rem!important;line-height:1.2!important;margin:5px 0 9px!important;overflow-wrap:anywhere!important}
+  #pricing .plan .price-big small{font-size:.58rem!important}
+  #pricing .plan ul{padding-left:13px!important;margin:0 0 11px!important;flex:1 1 auto!important}
+  #pricing .plan li{font-size:.62rem!important;line-height:1.4!important;margin:5px 0!important;overflow-wrap:anywhere!important}
+  #pricing .plan .btn{font-size:.62rem!important;line-height:1.25!important;padding:8px 5px!important;white-space:normal!important;min-height:36px!important}
+  #pricing .plan .popular{position:static!important;display:block!important;align-self:flex-start!important;max-width:100%!important;font-size:.49rem!important;line-height:1.25!important;padding:4px 5px!important;margin:0 0 6px!important;white-space:normal!important}
+}
+@media(max-width:390px){
+  #pricing .pricing{gap:6px!important}
+  #pricing .plan{padding:11px 7px!important;border-radius:12px!important}
+  #pricing .plan h3{font-size:.84rem!important}
+  #pricing .plan>p{font-size:.61rem!important;min-height:36px!important}
+  #pricing .plan .price-big{font-size:.94rem!important}
+  #pricing .plan li{font-size:.57rem!important;line-height:1.35!important}
+  #pricing .plan .btn{font-size:.57rem!important;padding:7px 3px!important}
+}
 </style>
 </head>
 <body>
