@@ -2323,6 +2323,36 @@ html[dir="rtl"] .popular{right:auto;left:18px}
  #compare .results{max-height:390px!important}
  #compare .tool-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+
+/* Extra height reduction for the full Compare workspace */
+@media(max-width:850px){
+ #compare{padding-top:14px!important;padding-bottom:14px!important}
+ #compare .section-head{margin-bottom:8px!important}
+ #compare .section-head h2{font-size:1.18rem!important;margin:2px 0!important}
+ #compare .section-head p{display:none!important}
+ #compare .compare-shell{padding:7px!important}
+ #compare .compare-top{margin-bottom:5px!important}
+ #compare .compare-top h2{font-size:.94rem!important}
+ #compare .compare-top>div>div:last-child{display:none!important}
+ #compare .form-panel{padding:6px!important}
+ #compare .form-panel .field{margin-bottom:4px!important}
+ #compare .form-panel .field label{font-size:.59rem!important;margin-bottom:2px!important}
+ #compare .form-panel .field input,#compare .form-panel .field select{height:26px!important;min-height:26px!important;padding:3px 4px!important;font-size:.59rem!important}
+ #compare .form-panel .field small{display:none!important}
+ #compare #compareButton{min-height:29px!important;padding:4px!important;font-size:.62rem!important}
+ #compare .form-panel>.note{font-size:.48rem!important;margin-top:3px!important}
+ #compare .workspace-tools{margin-top:5px!important}
+}
+@media(max-width:540px){
+ #compare .compare-grid{gap:4px!important}
+ #compare .form-panel,#compare .results{padding:5px 4px!important}
+ #compare .compare-top .live{font-size:.52rem!important}
+ #compare .results{max-height:350px!important}
+ #compare .results-head{gap:3px!important}
+ #compare .results-head h3{font-size:.65rem!important}
+ #compare .results .tag{font-size:.48rem!important;padding:2px 4px!important}
+}
+
 </style>
 </head>
 <body>
