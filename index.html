@@ -2443,6 +2443,32 @@ html[dir="rtl"] .popular{right:auto;left:18px}
   #pricing .plan li{font-size:.57rem!important;line-height:1.35!important}
   #pricing .plan .btn{font-size:.57rem!important;padding:7px 3px!important}
 }
+
+/* MOBILE OPTION CARDS — final live-page override */
+@media screen and (max-width:540px){
+  #compare .results .option-list{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:9px !important;
+    width:100% !important;
+  }
+  #compare .results .option-card{
+    display:flex !important;
+    flex-direction:column !important;
+    width:auto !important;
+    min-width:0 !important;
+    margin:0 !important;
+    padding:10px 8px !important;
+  }
+  #compare .results .option-card-top{display:flex !important;flex-direction:column !important;align-items:flex-start !important;gap:4px !important}
+  #compare .results .option-card-top h4{font-size:.82rem !important;line-height:1.3 !important;overflow-wrap:anywhere !important}
+  #compare .results .option-summary{font-size:.74rem !important;line-height:1.4 !important}
+  #compare .results .option-columns{display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:6px !important}
+  #compare .results .option-columns>div{min-width:0 !important;padding:7px !important}
+  #compare .results .option-columns b{font-size:.7rem !important}
+  #compare .results .option-columns ul{font-size:.7rem !important;line-height:1.35 !important;padding-left:14px !important}
+  #compare .results .option-meta{display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:2px !important;font-size:.7rem !important}
+}
 </style>
 <style id="pricing-layout-fix">
 /* Explicit final override for the three pricing cards */
