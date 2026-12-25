@@ -1738,20 +1738,27 @@ function applyLanguage(lang){
  const placeholders={compareNames:["e.g. Galaxy S25 vs iPhone 17","مثال: Galaxy S25 مقابل iPhone 17"],useCase:["e.g. university, work, gaming, family use","مثال: الجامعة، العمل، الألعاب، استخدام العائلة"],extra:["e.g. long battery life, 5G...","مثال: بطارية تدوم طويلًا، 5G..."],followInput:["e.g. Which option is better for travel?","مثال: أي خيار أفضل للسفر؟"],faqQuestion:["Ask a question about SmartHub X","اكتب سؤالك عن SmartHub X"]};
  Object.entries(placeholders).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.placeholder=ar?v[1]:v[0];});
  const t=document.getElementById("languageToggle");if(t){t.textContent=ar?"English":"العربية";t.setAttribute("aria-label",ar?"Switch to English":"التبديل إلى العربية");}
+ const activeStep=document.querySelector(".step.active");if(activeStep&&typeof updateStepDetail==="function")updateStepDetail(Number(activeStep.dataset.step));
  try{localStorage.setItem("smarthubx_language",lang);}catch(e){}
 }
 function toggleLanguage(){applyLanguage(document.documentElement.lang==="ar"?"en":"ar");}
 document.addEventListener("DOMContentLoaded",()=>{let lang="en";try{lang=localStorage.getItem("smarthubx_language")||"en";}catch(e){}applyLanguage(lang);});
 
 const stepData=[
- ["⌘","Start with your real needs","Tell SmartHub what you are trying to decide. Add a budget, must-have features, and anything you want to avoid."],
- ["⌕","Research across relevant sources","The system gathers useful information, checks source quality, and identifies details that may be missing or outdated."],
- ["▤","Turn information into insight","Options are lined up against your priorities, with key differences, trade-offs, and evidence made easy to scan."],
- ["◈","Choose with confidence","Get a recommendation that explains why it fits, what the trade-offs are, and where you can verify the details."]
+ ["⌘","Start with your real needs","Tell SmartHub what you are trying to decide. Add a budget, must-have features, and anything you want to avoid.","ابدأ باحتياجاتك الفعلية","وضح لـ SmartHub القرار الذي تحاول اتخاذه، وأضف ميزانيتك والميزات الأساسية وأي أمور تريد تجنبها."],
+ ["⌕","Research across relevant sources","The system gathers useful information, checks source quality, and identifies details that may be missing or outdated.","ابحث في المصادر ذات الصلة","يجمع النظام المعلومات المفيدة، ويتحقق من جودة المصادر، ويحدد التفاصيل التي قد تكون ناقصة أو قديمة."],
+ ["▤","Turn information into insight","Options are lined up against your priorities, with key differences, trade-offs, and evidence made easy to scan.","حوّل المعلومات إلى رؤية واضحة","نرتب الخيارات حسب أولوياتك، ونعرض أهم الاختلافات والمميزات والتنازلات والأدلة بطريقة سهلة."],
+ ["◈","Choose with confidence","Get a recommendation that explains why it fits, what the trade-offs are, and where you can verify the details.","اختر بثقة","احصل على توصية توضح لماذا يناسبك الخيار، وما التنازلات المرتبطة به، وأين يمكنك التحقق من التفاصيل."]
 ];
+function updateStepDetail(index){
+ const d=stepData[index];if(!d)return;const ar=document.documentElement.lang==="ar";
+ document.getElementById("stepIcon").textContent=d[0];
+ document.getElementById("stepTitle").textContent=ar?d[3]:d[1];
+ document.getElementById("stepText").textContent=ar?d[4]:d[2];
+}
 document.querySelectorAll(".step").forEach(btn=>btn.addEventListener("click",()=>{
  document.querySelectorAll(".step").forEach(x=>x.classList.remove("active"));btn.classList.add("active");
- const d=stepData[Number(btn.dataset.step)];document.getElementById("stepIcon").textContent=d[0];document.getElementById("stepTitle").textContent=d[1];document.getElementById("stepText").textContent=d[2];
+ updateStepDetail(Number(btn.dataset.step));
 }));
 const sample={
  phones:[["Option A","Balanced performance · strong battery","$—"],["Option B","Best camera-focused profile","$—"],["Option C","Value-focused everyday use","$—"]],
