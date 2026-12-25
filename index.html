@@ -2502,6 +2502,17 @@ html[dir="rtl"] .popular{right:auto;left:18px}
   html body #pricing .wrap > .pricing > article.plan li { font-size: .59rem !important; }
   html body #pricing .wrap > .pricing > article.plan .btn { font-size: .58rem !important; }
 }
+
+/* Critical fix: prevent the third plan from spanning the entire row */
+@media screen and (max-width: 850px) {
+  html body #pricing .wrap > .pricing > article.plan,
+  html body #pricing .wrap > .pricing > article.plan:last-child {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    justify-self: stretch !important;
+    align-self: stretch !important;
+  }
+}
 </style>
 </head>
 <body>
