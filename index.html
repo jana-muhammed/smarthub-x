@@ -2126,6 +2126,54 @@ html[dir="rtl"] .popular{right:auto;left:18px}
   #compare .option-columns{grid-template-columns:1fr !important}
 }
 
+
+/* SmartHub X — keep the compare panels side by side on phones */
+@media(max-width:540px){
+  #compare .compare-grid{
+    display:grid !important;
+    grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr) !important;
+    align-items:start !important;
+    gap:9px !important;
+  }
+  #compare .form-panel{
+    display:block !important;
+    min-width:0 !important;
+    padding:11px 9px !important;
+  }
+  #compare .form-panel .field{margin:0 0 9px !important}
+  #compare .form-panel .field label{font-size:.69rem !important;line-height:1.3 !important}
+  #compare .form-panel .field input,
+  #compare .form-panel .field select{font-size:.68rem !important;min-height:36px !important;padding:7px 6px !important}
+  #compare .form-panel .field small{font-size:.59rem !important;line-height:1.3 !important}
+  #compare .form-panel>.note{font-size:.59rem !important;line-height:1.35 !important}
+  #compare #compareButton{font-size:.68rem !important;padding:9px 5px !important}
+  #compare .results{min-width:0 !important;padding:11px 9px !important}
+  #compare .results-head{flex-direction:column !important;align-items:flex-start !important;gap:5px !important}
+  #compare .results-head h3{font-size:.79rem !important}
+  #compare .decision-overview{padding:10px !important;margin-bottom:10px !important}
+  #compare .decision-overview p{font-size:.7rem !important;line-height:1.4 !important}
+  #compare .options-heading{display:flex !important;flex-direction:column !important;align-items:flex-start !important;gap:3px !important}
+  #compare .option-list{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:7px !important}
+  #compare .option-card{min-width:0 !important;padding:8px 7px !important}
+  #compare .option-card-top h4{font-size:.72rem !important;line-height:1.3 !important}
+  #compare .option-summary{font-size:.66rem !important;line-height:1.38 !important}
+  #compare .option-columns{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:5px !important}
+  #compare .option-columns>div{padding:6px 5px !important}
+  #compare .option-columns b{font-size:.6rem !important}
+  #compare .option-columns ul{font-size:.61rem !important;line-height:1.35 !important;padding-left:12px !important}
+  #compare .option-meta{grid-template-columns:1fr !important;gap:2px !important;font-size:.62rem !important}
+  #compare .recommend,#compare .verify-panel,#compare .source-status,#compare .result-sources{padding:9px !important}
+  #compare .recommend p,#compare .verify-panel li,#compare .source-status p,
+  #compare .result-sources p,#compare .note{font-size:.66rem !important;line-height:1.4 !important}
+}
+@media(max-width:380px){
+  #compare .compare-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr) !important;gap:7px !important}
+  #compare .form-panel,#compare .results{padding:8px 6px !important}
+  #compare .option-list{gap:5px !important}
+  #compare .option-card{padding:7px 5px !important}
+  #compare .option-columns{grid-template-columns:1fr !important}
+}
+
 </style>
 </head>
 <body>
